@@ -1,0 +1,1551 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta property="og:type" content="website">
+<meta property="og:title" content="요즘인테리어 · 권지헌 대표">
+<meta property="og:description" content="대표직접상담 · 직접실측 / 견적 / 감리소통 · 원팀시공 | 요즘무드 · 오시는 길 · 비대면 상담">
+<meta property="og:image" content="https://soheeinterior.github.io/soheeinrerior/kwon/card.jpg">
+<meta property="og:image:width" content="1080">
+<meta property="og:image:height" content="1440">
+<meta property="og:url" content="https://soheeinterior.github.io/soheeinrerior/kwon/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://soheeinterior.github.io/soheeinrerior/kwon/card.jpg">
+<title>요즘인테리어 · 권지헌 대표</title>
+<style>
+  :root {
+    --bg: #f7f6f3;
+    --card: #ffffff;
+    --ink: #1d1c1a;
+    --ink-soft: #3a3835;
+    --muted: #6c675f;
+    --line: #e6e2da;
+    --line-strong: #d7d2c8;
+    --stone: #f1efeb;
+    --stone-deep: #eae6df;
+    --accent: #201f1d;
+    --accent-dark: #141312;
+    --blog: #78614e;
+    --blog-dark: #5f4d3d;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    min-height: 100dvh;
+    padding-bottom: calc(88px + env(safe-area-inset-bottom));
+  }
+  .wrap {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 16px 14px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  /* Studio Header — 프로필 · 강점 · 포트폴리오 링크 */
+  .hero {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 16px 18px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    box-shadow: 0 1px 2px rgba(29, 28, 26, 0.03);
+  }
+  .hero-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .hero-kicker {
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.2em;
+    color: var(--blog-dark);
+    text-transform: uppercase;
+  }
+  .card-top-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--ink-soft);
+    background: var(--stone);
+    border: 1px solid var(--line-strong);
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-family: inherit;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.14s, border-color 0.14s;
+  }
+  .card-top-btn:hover { background: var(--stone-deep); border-color: var(--muted); }
+  .hero-main { display: flex; flex-direction: column; gap: 11px; }
+  .hero-identity { display: flex; flex-direction: column; gap: 5px; }
+  .hero-name {
+    font-size: 29px;
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 1.1;
+    color: var(--ink);
+  }
+  .hero-name .role {
+    font-size: 16.5px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--blog);
+    margin-left: 6px;
+  }
+  .hero-sub {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--muted);
+    line-height: 1.5;
+    letter-spacing: -0.01em;
+  }
+  .hero-contact { display: flex; flex-wrap: wrap; gap: 6px; }
+  .contact-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0.005em;
+    color: var(--ink);
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 7px 11px;
+    text-decoration: none;
+    font-family: inherit;
+    cursor: pointer;
+    line-height: 1.2;
+    transition: background 0.14s, border-color 0.14s;
+  }
+  .contact-chip:hover { background: var(--stone); border-color: var(--line-strong); }
+  .contact-chip .ico { font-size: 11.5px; opacity: 0.9; }
+  .strength-list {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .strength {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--ink-soft);
+    background: var(--stone);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 6px 12px;
+    line-height: 1.3;
+  }
+  .strength::before {
+    content: "";
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--blog);
+    flex-shrink: 0;
+  }
+  .hero-links { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .hero-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-size: 13.5px;
+    font-weight: 800;
+    letter-spacing: -0.015em;
+    padding: 11px 10px;
+    border-radius: 10px;
+    text-decoration: none;
+    border: 1px solid transparent;
+    white-space: nowrap;
+    transition: background 0.14s, border-color 0.14s;
+  }
+  .hero-link .arrow { font-size: 11px; font-weight: 700; opacity: 0.75; }
+  .hero-link.house { background: var(--accent); color: #fff; }
+  .hero-link.house:hover { background: var(--accent-dark); }
+  .hero-link.blog { background: var(--blog); color: #fff; }
+  .hero-link.blog:hover { background: var(--blog-dark); }
+  @media (min-width: 760px) {
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 280px;
+      grid-template-areas: "top top" "main links";
+      gap: 14px 28px;
+      align-items: start;
+      padding: 18px 22px 20px;
+    }
+    .hero-top { grid-area: top; }
+    .hero-main { grid-area: main; }
+    .hero-links { grid-area: links; grid-template-columns: 1fr; align-self: center; }
+    .hero-name { font-size: 32px; }
+  }
+
+  /* Sticky Category Bar */
+  .nav-dock {
+    position: sticky;
+    top: 0;
+    z-index: 15;
+    background: rgba(247, 246, 243, 0.92);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 1px 0 var(--line);
+    padding: 8px 0 8px;
+  }
+  .cat-bar {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .cat-bar::-webkit-scrollbar { display: none; }
+  .cat-btn {
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--ink);
+    border-radius: 999px;
+    padding: 8px 13px;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    font-family: inherit;
+    transition: all 0.14s;
+  }
+  .cat-btn.active {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+  .cat-btn.consult-tab {
+    background: var(--stone);
+    color: var(--blog-dark);
+    border-color: var(--line-strong);
+  }
+  .cat-btn.consult-tab.active {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+
+  /* Feed Sections */
+  .feed { display: flex; flex-direction: column; gap: 18px; }
+  .feed.hidden, .qa-panel.hidden, .consult-panel.hidden, .info-panel.hidden { display: none; }
+  .cat-section { display: flex; flex-direction: column; gap: 12px; }
+  .sec-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--line);
+  }
+  .sec-title { font-size: 17px; font-weight: 800; letter-spacing: -0.02em; }
+  .sec-count { font-size: 12px; color: var(--muted); font-weight: 600; }
+
+  /* Photo Grid */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(1, 1fr);
+    gap: 12px;
+  }
+  @media (min-width: 540px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 880px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+    transition: transform 0.14s, box-shadow 0.14s;
+  }
+  .card:hover { border-color: var(--line-strong); box-shadow: 0 6px 16px rgba(29, 28, 26, 0.05); }
+  .card:active { transform: scale(0.99); }
+  .thumb-wrap {
+    aspect-ratio: 4 / 3;
+    background: var(--stone-deep);
+    overflow: hidden;
+    position: relative;
+  }
+  .thumb-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  /* 세로로 긴 사진이 많은 카테고리(현관): 잘라내지 않고 원본 비율 그대로 전체가 보이게 */
+  .card.is-portrait .thumb-wrap {
+    aspect-ratio: 3 / 4;
+    background: #f5f3ef;
+  }
+  .card.is-portrait .thumb-wrap img {
+    object-fit: contain;
+    background: #f5f3ef;
+  }
+  .badge-row { position: absolute; left: 10px; top: 10px; display: flex; gap: 5px; flex-wrap: wrap; }
+  .badge {
+    background: rgba(32, 31, 29, 0.72);
+    color: #fff;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    padding: 3px 8px;
+    border-radius: 4px;
+  }
+  .card-body { padding: 12px 14px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
+  .card-title { font-size: 14px; font-weight: 700; color: var(--ink); }
+  .card-note { font-size: 12.5px; color: var(--muted); line-height: 1.4; }
+  .card-blog-link {
+    margin-top: auto;
+    padding-top: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--blog-dark);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+  }
+  .card-blog-link:hover { text-decoration: underline; }
+
+  /* 같은 현장 여러 컷 가로 스와이프 */
+  .shot-track {
+    display: flex;
+    height: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .shot-track::-webkit-scrollbar { display: none; width: 0; height: 0; }
+  .shot-slide {
+    flex: 0 0 100%;
+    width: 100%;
+    height: 100%;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+  .shot-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    -webkit-user-drag: none;
+    user-select: none;
+  }
+  .shot-counter {
+    position: absolute;
+    right: 9px;
+    top: 9px;
+    background: rgba(32, 31, 29, 0.66);
+    color: #fff;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    padding: 3px 8px;
+    border-radius: 6px;
+    line-height: 1.25;
+    pointer-events: none;
+  }
+  .shot-dots {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 8px;
+    display: flex;
+    justify-content: center;
+    gap: 4px;
+    pointer-events: none;
+  }
+  .shot-dots span {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.55);
+    box-shadow: 0 0 3px rgba(0, 0, 0, 0.38);
+    transition: width 0.15s ease, background 0.15s ease;
+  }
+  .shot-dots span.on { width: 13px; border-radius: 3px; background: #fff; }
+  .shot-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    padding-bottom: 2px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.9);
+    color: var(--ink);
+    font-size: 15px;
+    font-family: inherit;
+    line-height: 1;
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.15s, background 0.15s;
+  }
+  .shot-nav.prev { left: 8px; }
+  .shot-nav.next { right: 8px; }
+  .shot-nav:hover { background: #fff; }
+  @media (hover: hover) and (pointer: fine) {
+    .shot-nav { display: flex; }
+    .card:hover .shot-nav,
+    .card:focus-within .shot-nav { opacity: 1; }
+  }
+
+  /* Mood Pinterest Masonry Hero */
+  .mood-pinterest {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .pin-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    align-items: start;
+  }
+  .pin-col {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .pin-item {
+    border-radius: 0;
+    overflow: hidden;
+    background: var(--card);
+    border: 1px solid var(--line);
+    box-shadow: 0 2px 10px rgba(29, 28, 26, 0.04);
+    cursor: pointer;
+  }
+  .pin-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform .28s ease;
+  }
+  .pin-item:hover img { transform: scale(1.02); }
+  .pin-item.hero-wide { aspect-ratio: 4 / 3; }
+  .pin-item.tall { aspect-ratio: 3 / 4; }
+  .pin-item.extra-tall { aspect-ratio: 2 / 3; }
+  .pin-item.square { aspect-ratio: 1 / 1; }
+  .pin-item.wide { aspect-ratio: 4 / 3; }
+  .pin-item.pano { aspect-ratio: 16 / 10; }
+  .mood-collage-bar {
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    border-top: 1px solid var(--line);
+  }
+  .mood-collage-label {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .mood-collage-sub {
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .mood-subhead {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 4px;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--muted);
+  }
+
+  /* More Projects (Text links) */
+  .more-box {
+    background: #fbfaf8;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .more-head { font-size: 12px; font-weight: 700; color: var(--muted); }
+  .more-links { display: flex; flex-wrap: wrap; gap: 6px; }
+  .more-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .more-chip:hover { border-color: var(--line-strong); color: var(--ink); background: #fff; }
+
+  /* Q&A & Consult Panels */
+  .qa-panel { display: flex; flex-direction: column; gap: 12px; }
+  .qa-header, .consult-panel {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 20px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    box-shadow: 0 1px 2px rgba(29, 28, 26, 0.03);
+  }
+  .qa-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .qa-q { font-size: 15px; font-weight: 800; display: flex; align-items: flex-start; gap: 7px; line-height: 1.4; }
+  .qa-q-badge {
+    background: var(--accent);
+    color: #fff;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    padding: 2px 7px;
+    border-radius: 4px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .qa-a { font-size: 13.5px; color: var(--ink-soft); line-height: 1.7; }
+  .qa-tip {
+    background: #f8f6f2;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 9px 12px;
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    line-height: 1.55;
+    font-weight: 500;
+  }
+  .qa-pay-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 2px; }
+  @media (min-width: 560px) { .qa-pay-grid { grid-template-columns: repeat(4, 1fr); } }
+  .qa-pay-box { background: #fbfaf8; border: 1px solid var(--line); border-radius: 8px; padding: 10px; text-align: center; }
+  .qa-pay-pct { font-size: 16px; font-weight: 800; color: var(--ink); }
+  .qa-pay-label { font-size: 12px; font-weight: 700; margin-top: 2px; }
+  .qa-pay-when { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+  .consult-badge {
+    display: inline-block;
+    width: fit-content;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: #55504a;
+    background: var(--stone);
+    border: 1px solid var(--line);
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+  .consult-title { font-size: 20px; font-weight: 800; line-height: 1.35; }
+  .consult-desc { font-size: 13.5px; color: var(--muted); line-height: 1.6; }
+  .consult-cta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: var(--accent);
+    color: #fff;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    padding: 15px 18px;
+    border-radius: 10px;
+    text-align: center;
+  }
+  .consult-cta:hover { background: var(--accent-dark); }
+  /* 명함 & 오시는 길 패널 */
+  .info-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    max-width: 580px;
+    margin: 0 auto;
+    width: 100%;
+  }
+  .info-panel.hidden { display: none; }
+  .info-hero {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 18px 18px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    box-shadow: 0 1px 2px rgba(29, 28, 26, 0.03);
+  }
+  .info-kicker {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--blog);
+  }
+  .info-title { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
+  .info-sub { font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+  .info-shot {
+    position: relative;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    overflow: hidden;
+    cursor: zoom-in;
+    box-shadow: 0 2px 10px rgba(29, 28, 26, 0.04);
+  }
+  .info-shot img { width: 100%; height: auto; display: block; }
+  .info-zoom {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    background: rgba(32, 31, 29, 0.72);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 999px;
+    pointer-events: none;
+  }
+  .act-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .act-grid.one { grid-template-columns: 1fr; }
+  .act-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    background: var(--card);
+    border: 1px solid var(--line-strong);
+    border-radius: 12px;
+    padding: 13px 10px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink);
+    text-decoration: none;
+    cursor: pointer;
+    font-family: inherit;
+    text-align: center;
+    line-height: 1.25;
+  }
+  .act-btn:active { background: var(--stone); }
+  .act-btn.blog { background: var(--blog); border-color: var(--blog); color: #fff; }
+  .act-btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .dir-guide {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 4px 18px;
+    box-shadow: 0 1px 2px rgba(29, 28, 26, 0.03);
+  }
+  .dir-item { padding: 13px 0; border-bottom: 1px solid var(--line); }
+  .dir-item:last-child { border-bottom: none; }
+  .dir-label {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    color: var(--blog);
+    margin-bottom: 4px;
+  }
+  .dir-value {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.45;
+    letter-spacing: -0.01em;
+  }
+  .dir-chip {
+    display: inline-block;
+    background: var(--stone);
+    border: 1px solid var(--line-strong);
+    border-radius: 6px;
+    padding: 1px 8px;
+    font-size: 13px;
+    font-weight: 700;
+    margin-left: 2px;
+  }
+  .dir-sub {
+    font-size: 12.5px;
+    color: var(--muted);
+    line-height: 1.6;
+    margin-top: 3px;
+    font-weight: 500;
+  }
+  .dir-tel { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line-strong); }
+  /* 상가 들어오는 길 영상 */
+  .video-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    box-shadow: 0 2px 10px rgba(29, 28, 26, 0.04);
+  }
+  .video-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 2px 2px 0;
+  }
+  .video-badge { font-size: 12.5px; font-weight: 800; color: var(--ink); }
+  .video-replay {
+    background: var(--stone);
+    border: 1px solid var(--line-strong);
+    color: var(--ink);
+    border-radius: 999px;
+    padding: 5px 11px;
+    font-size: 11.5px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .video-stage {
+    width: 100%;
+    max-width: 440px;
+    margin: 0 auto;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #141312;
+    line-height: 0;
+  }
+  .video-stage img { width: 100%; height: auto; display: block; }
+  .video-note {
+    background: #f8f6f2;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 9px 12px;
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    line-height: 1.55;
+    font-weight: 500;
+  }
+
+  /* 길게 눌러 복사 */
+  .copy-box {
+    background: #fbfaf8;
+    border: 1px solid var(--line-strong);
+    border-radius: 10px;
+    padding: 11px 13px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .copy-box.hidden { display: none; }
+  .copy-hint { font-size: 11.5px; font-weight: 700; color: var(--blog-dark); line-height: 1.45; }
+  .copy-text {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.5;
+    user-select: text;
+    -webkit-user-select: text;
+    word-break: break-all;
+  }
+
+  /* Bottom Sticky Bar */
+  .sticky-cta {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(247, 246, 243, 0.95);
+    backdrop-filter: blur(12px);
+    border-top: 1px solid var(--line);
+    padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+    z-index: 20;
+  }
+  .sticky-inner { max-width: 1080px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .sticky-text { font-size: 12.5px; color: var(--muted); line-height: 1.35; }
+  .sticky-text strong { color: var(--ink); display: block; font-size: 13px; }
+  .sticky-btn {
+    background: var(--accent);
+    color: #fff;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 11px 16px;
+    border-radius: 8px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  /* Lightbox Modal */
+  .modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(20, 19, 18, 0.9);
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .modal.hidden { display: none; }
+  .modal-card { background: var(--card); border-radius: 14px; max-width: 720px; width: 100%; max-height: 90dvh; overflow: auto; display: flex; flex-direction: column; }
+  .modal-stage { position: relative; background: #141312; }
+  .modal-img { width: 100%; max-height: 62dvh; object-fit: contain; background: #141312; display: block; }
+  .modal-stage.is-portrait { background: #f5f3ef; }
+  .modal-stage.is-portrait .modal-img { max-height: 72dvh; background: #f5f3ef; }
+  .modal-counter {
+    position: absolute;
+    right: 12px;
+    top: 12px;
+    background: rgba(32, 31, 29, 0.62);
+    color: #fff;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    padding: 4px 9px;
+    border-radius: 999px;
+    pointer-events: none;
+  }
+  .modal-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    padding-bottom: 2px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.88);
+    color: var(--ink);
+    font-size: 17px;
+    font-family: inherit;
+    line-height: 1;
+    cursor: pointer;
+    transition: background 0.15s, opacity 0.15s;
+  }
+  .modal-nav.prev { left: 10px; }
+  .modal-nav.next { right: 10px; }
+  .modal-nav:hover { background: #fff; }
+  .modal-note { font-size: 12.5px; color: var(--muted); line-height: 1.5; margin-top: 3px; }
+  .modal-body { padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; }
+  .modal-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+  .modal-close { background: var(--stone); border: 1px solid var(--line); border-radius: 999px; width: 30px; height: 30px; font-size: 15px; cursor: pointer; flex-shrink: 0; }
+  /* 명함 시트 (상단 🪪 명함 버튼) */
+  .sheet {
+    position: fixed;
+    inset: 0;
+    z-index: 45;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+  }
+  .sheet.hidden { display: none; }
+  .sheet-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(20, 19, 18, 0.55);
+  }
+  .sheet-card {
+    position: relative;
+    background: var(--bg);
+    width: 100%;
+    max-width: 580px;
+    max-height: 92dvh;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    border-radius: 18px 18px 0 0;
+    padding: 16px 16px calc(20px + env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    box-shadow: 0 -10px 34px rgba(20, 19, 18, 0.22);
+    animation: sheetUp 0.2s ease-out;
+  }
+  @keyframes sheetUp { from { transform: translateY(18px); opacity: 0.6; } to { transform: none; opacity: 1; } }
+  @media (min-width: 640px) {
+    .sheet { align-items: center; padding: 18px; }
+    .sheet-card { border-radius: 18px; max-height: 88dvh; padding-bottom: 20px; }
+  }
+  .sheet-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+  .sheet-close {
+    background: var(--stone);
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    width: 30px;
+    height: 30px;
+    font-size: 14px;
+    font-family: inherit;
+    color: var(--ink);
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .sheet-body { display: flex; flex-direction: column; gap: 12px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="hero-top">
+      <span class="hero-kicker">YOSM INTERIOR</span>
+      <button class="card-top-btn" id="cardTopBtn" type="button">🪪 명함</button>
+    </div>
+    <div class="hero-main">
+      <div class="hero-identity">
+        <h1 class="hero-name">권지헌<span class="role">대표</span></h1>
+        <p class="hero-sub">공간을 가장 요즘스럽게 · 요즘인테리어</p>
+      </div>
+      <div class="hero-contact">
+        <a class="contact-chip" href="tel:010-5201-7189"><span class="ico">☎</span>010-5201-7189</a>
+        <button class="contact-chip" type="button" data-target="hdrCopyBox" data-show-text="yosminterior@naver.com" data-hint="아래 주소를 길게 눌러 복사한 뒤 메일 앱에 붙여넣어 주세요"><span class="ico">✉️</span>yosminterior@naver.com</button>
+      </div>
+      <ul class="strength-list">
+        <li class="strength">대표직접상담</li>
+        <li class="strength">직접실측 · 견적 · 감리소통</li>
+        <li class="strength">원팀시공</li>
+      </ul>
+      <div class="copy-box hidden" id="hdrCopyBox">
+        <div class="copy-hint"></div>
+        <p class="copy-text"></p>
+      </div>
+    </div>
+    <div class="hero-links">
+      <a class="hero-link house" href="https://ozip.me/Qf0AutP">더 많은 시공사례 / 고객후기<span class="arrow">↗</span></a>
+    </div>
+  </header>
+
+  <div class="nav-dock">
+    <nav class="cat-bar" id="catBar" aria-label="카테고리">
+      <button class="cat-btn active" data-cat="mood" type="button">✨ 요즘무드</button>
+      <button class="cat-btn" data-cat="directions" type="button">📍 오시는 길</button>
+      <button class="cat-btn" data-cat="qa" type="button">💬 인테리어 대표질문 Q&amp;A</button>
+    </nav>
+  </div>
+
+  <main class="feed" id="feedContainer"></main>
+
+  <section class="qa-panel hidden" id="qaPanel">
+    <div class="qa-header">
+      <span class="consult-badge">인테리어 대표질문 Q&amp;A</span>
+      <h2 class="consult-title">가장 궁금해하시는 TOP 5 질문</h2>
+    </div>
+
+    <article class="qa-card">
+      <div class="qa-q"><span class="qa-q-badge">Q1</span><span>상담 전 미리 준비할 것이 있나요?</span></div>
+      <div class="qa-a">
+        아파트명·평형과 입주 예정일, 그리고 원하시는 분위기의 <strong>시공사례 사진 몇 장</strong>만 골라두시면 훨씬 구체적이고 빠른 상담이 가능합니다.
+      </div>
+      <div class="qa-tip">💡 구조 변경을 원하시는 경우, 아파트 관리사무소에서 ‘단위세대평면도’를 미리 받아 함께 준비해 주시면 정확한 상담에 큰 도움이 됩니다.</div>
+    </article>
+
+    <article class="qa-card">
+      <div class="qa-q"><span class="qa-q-badge">Q2</span><span>이상적인 계약 시기는 언제일까요?</span></div>
+      <div class="qa-a">
+        공사 6개월 전부터 미리 계약하시는 고객님들도 계시지만, <strong>보통 공사 시작 2개월 전</strong>에 계약하시면 실측과 자재 미팅 등을 일정에 맞춰 여유 있게 준비할 수 있습니다.
+      </div>
+      <div class="qa-tip">💡 연휴나 방학 시즌에는 2개월 전에도 예약이 빠르게 마감되는 편이에요.</div>
+    </article>
+
+    <article class="qa-card">
+      <div class="qa-q"><span class="qa-q-badge">Q3</span><span>공사 기간은 어느 정도 걸리나요?</span></div>
+      <div class="qa-a">
+        큰 설비 작업이나 구조 변경이 없다면 <strong>보통 4~5주</strong> 정도 소요됩니다.
+      </div>
+      <div class="qa-tip">💡 발코니 확장 신고가 필요한 현장은 최소 1개월 전부터 사전 신고를 진행해야 하므로 준비 기간이 조금 더 필요합니다.</div>
+    </article>
+
+    <article class="qa-card">
+      <div class="qa-q"><span class="qa-q-badge">Q4</span><span>대금 납부 일정은 어떻게 되나요?</span></div>
+      <div class="qa-a">진행 공정에 맞춰 4단계로 나누어 투명하게 진행됩니다.</div>
+      <div class="qa-pay-grid">
+        <div class="qa-pay-box">
+          <div class="qa-pay-pct">10%</div>
+          <div class="qa-pay-label">계약금</div>
+          <div class="qa-pay-when">계약 체결 시</div>
+        </div>
+        <div class="qa-pay-box">
+          <div class="qa-pay-pct">40%</div>
+          <div class="qa-pay-label">착수금</div>
+          <div class="qa-pay-when">공사 시작일</div>
+        </div>
+        <div class="qa-pay-box">
+          <div class="qa-pay-pct">40%</div>
+          <div class="qa-pay-label">중도금</div>
+          <div class="qa-pay-when">도배 공정 이후</div>
+        </div>
+        <div class="qa-pay-box">
+          <div class="qa-pay-pct">10%</div>
+          <div class="qa-pay-label">잔금</div>
+          <div class="qa-pay-when">공사 마감일</div>
+        </div>
+      </div>
+    </article>
+
+    <article class="qa-card">
+      <div class="qa-q"><span class="qa-q-badge">Q5</span><span>공사 중 추가 금액이 발생할 수 있나요?</span></div>
+      <div class="qa-a">
+        집을 철거해야만 확인할 수 있는 누수·단열·불가피한 철거 외에 <strong>추가금은 없습니다</strong> 🙏<br>
+        그래서 사전에 더욱 꼼꼼하게 실측하고, 누락되는 부분이 없도록 고객님과 크로스체크로 소통합니다. (예상이 가는 부분은 미리 고객님께 안내드려요.)
+      </div>
+    </article>
+  </section>
+
+  <section class="info-panel hidden" id="directionsPanel">
+    <div class="info-hero">
+      <div class="info-kicker">YOSM INTERIOR · LOCATION</div>
+      <h2 class="info-title">오시는 길</h2>
+      <p class="info-sub">서울 성북구 길음로 9길 50 · 지상 1층 GS25 편의점 옆</p>
+    </div>
+    <div class="dir-guide">
+      <div class="dir-item">
+        <div class="dir-label">매장 주소</div>
+        <div class="dir-value">서울 성북구 길음로 9길 50</div>
+        <div class="dir-sub">지상 1층 GS25 편의점 바로 옆 · 요즘인테리어</div>
+      </div>
+      <div class="dir-item">
+        <div class="dir-label">자가용 · 주차</div>
+        <div class="dir-value">네비 검색 <span class="dir-chip">길음뉴타운9단지 정문</span></div>
+        <div class="dir-sub">건물 내 주차 가능</div>
+      </div>
+      <div class="dir-item">
+        <div class="dir-label">대중교통</div>
+        <div class="dir-value">4호선 길음역 3번 출구 도보 약 10분</div>
+        <div class="dir-sub">다이소 길음점 방면 · 우이신설선 정릉역 1번 출구 도보 약 12분</div>
+      </div>
+    </div>
+
+    <div class="act-grid one">
+      <a class="act-btn primary" href="https://place.map.kakao.com/1496036053">🗺️ 카카오맵 열기</a>
+    </div>
+
+    <div class="video-card">
+      <div class="video-head">
+        <span class="video-badge">상가 들어오는 길</span>
+        <button class="video-replay" id="videoReplay" type="button">↻ 다시 보기</button>
+      </div>
+      <div class="video-stage">
+        <img id="entranceGuide" src="../assets/entrance-guide.webp" alt="상가 들어오는 길 안내 - 길음뉴타운 9단지 정문에서 요즘인테리어까지 걷는 길" loading="lazy">
+      </div>
+    </div>
+
+  </section>
+</div>
+
+<div class="sticky-cta">
+  <div class="sticky-inner">
+    <div class="sticky-text">
+      <strong>마음에 드는 시안을 찾으셨나요?</strong>
+      <span>오늘의집으로 간편하게 무료견적 상담 신청</span>
+    </div>
+    <a class="sticky-btn" href="https://ohou.se/experts/v2/pre_consultations/expert_meta_info?expert_user_id=20273&amp;inflow_channel=1">상담 신청 ↗</a>
+  </div>
+</div>
+
+<div class="sheet hidden" id="cardSheet" role="dialog" aria-modal="true" aria-label="요즘인테리어 명함">
+  <div class="sheet-backdrop" data-sheet-close></div>
+  <div class="sheet-card">
+    <div class="sheet-head">
+      <div>
+        <div class="info-kicker">YOSM INTERIOR · CONTACT</div>
+        <h2 class="info-title">요즘인테리어 명함</h2>
+        <p class="info-sub">권지헌 대표 · 공간을 가장 요즘스럽게</p>
+      </div>
+      <button class="sheet-close" id="cardSheetClose" type="button" aria-label="명함 닫기">✕</button>
+    </div>
+    <div class="sheet-body">
+      <div class="info-shot" id="cardShot" role="button" tabindex="0" aria-label="명함 이미지 크게 보기">
+        <img src="./card.jpg?v=2" alt="요즘인테리어 권지헌 대표 명함 - 연락처·이메일·사무실 주소">
+        <span class="info-zoom">🔍 눌러서 크게 보기</span>
+      </div>
+      <div class="act-grid">
+        <a class="act-btn primary" href="tel:010-5201-7189">📞 전화 연결</a>
+        <button class="act-btn" type="button" data-target="cardCopyBox" data-show-text="yosminterior@naver.com" data-hint="아래 주소를 길게 눌러 복사한 뒤 메일 앱에 붙여넣어 주세요">✉️ 이메일</button>
+        <button class="act-btn" type="button" data-target="cardCopyBox" data-show-text="서울 성북구 길음로 9길 50, 요즘인테리어" data-hint="아래 주소를 길게 눌러 복사해 주세요">📍 주소 복사</button>
+      </div>
+      <div class="copy-box hidden" id="cardCopyBox">
+        <div class="copy-hint"></div>
+        <p class="copy-text"></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal hidden" id="lightboxModal" role="dialog" aria-modal="true">
+  <div class="modal-card">
+    <div class="modal-stage" id="modalStage">
+      <img class="modal-img" id="modalImg" src="" alt="" draggable="false">
+      <div class="modal-counter" id="modalCounter" style="display:none;">1 / 1</div>
+      <button class="modal-nav prev" id="modalPrev" type="button" aria-label="이전 사진" style="display:none;">‹</button>
+      <button class="modal-nav next" id="modalNext" type="button" aria-label="다음 사진" style="display:none;">›</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-top">
+        <div>
+          <div style="font-size:12px; color:var(--blog-dark); font-weight:700; letter-spacing:0.04em;" id="modalMeta"></div>
+          <div style="font-size:16px; font-weight:800; margin-top:2px;" id="modalTitle"></div>
+          <div class="modal-note" id="modalNote" style="display:none;"></div>
+        </div>
+        <button class="modal-close" id="modalCloseBtn" type="button" aria-label="닫기">✕</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const MOOD_PICKS = [{"id": "m1", "file": "assets/kitchen-u-03.jpg", "categoryId": "kitchen-u", "category": "주방 ㄷ자", "sub": "ㄷ자", "pyeong": "30평대", "title": "성동구 옥수파크힐스 33평 A타입", "note": "삼면을 감싸는 ㄷ자 주방", "postUrl": "https://blog.naver.com/sohee_home/223712458339", "textOnly": false}, {"id": "p11", "file": "assets/kitchen-l-02.jpg", "categoryId": "kitchen-l", "category": "주방 ㄱ자", "sub": "ㄱ자", "pyeong": "30평대", "title": "성북구 월곡대림샹그레빌 32평 B타입", "note": "ㄱ자로 꺾이는 주방과 수납", "postUrl": "https://blog.naver.com/sohee_home/224463532241", "textOnly": false}, {"id": "p64", "file": "assets/fan-02.jpg", "categoryId": "fan", "category": "실링팬", "sub": "", "pyeong": "30평대", "title": "서대문구 홍제삼성래미안 31평", "note": "실링팬을 설치한 거실", "postUrl": "https://blog.naver.com/sohee_home/224408152990", "textOnly": false}, {"id": "p33", "file": "assets/bath-tub-03.jpg", "categoryId": "bath-tub", "category": "욕실 욕조형", "sub": "욕조형", "pyeong": "30평대", "title": "종로구 인왕산아이파크 33평", "note": "욕조와 세면대를 함께 둔 욕실", "postUrl": "https://blog.naver.com/sohee_home/224346280867", "textOnly": false}, {"id": "p73", "file": "assets/door-02.jpg", "categoryId": "door", "category": "현관", "sub": "", "pyeong": "30평대", "title": "성북구 돈암삼성 31평", "note": "현관 중문과 수납장·바닥 타일", "postUrl": "https://blog.naver.com/sohee_home/224415184524", "textOnly": false}, {"id": "m6", "file": "assets/bath-shower-05.jpg", "categoryId": "bath-shower", "category": "욕실 샤워형(욕조X)", "sub": "샤워형", "pyeong": "50평대", "title": "송파구 레이크팰리스 50평", "note": "욕조 없이 샤워부로 구성한 욕실", "postUrl": "https://blog.naver.com/sohee_home/223911423108", "textOnly": false}];
+  const CATALOG = [{"id": "p01", "file": "assets/kitchen-i-01.jpg", "categoryId": "kitchen-i", "category": "주방 ㅡ자", "sub": "ㅡ자", "pyeong": "50평대", "title": "남양주시 금곡GS 50평", "note": "한 줄로 길게 배치한 ㅡ자 주방", "postUrl": "https://blog.naver.com/sohee_home/224276288362", "textOnly": false}, {"id": "p02", "file": "assets/kitchen-i-02.jpg", "categoryId": "kitchen-i", "category": "주방 ㅡ자", "sub": "ㅡ자", "pyeong": "30평대", "title": "종로구 인왕산아이파크 33평", "note": "한 줄로 길게 배치한 ㅡ자 주방", "postUrl": "https://blog.naver.com/sohee_home/224220158006", "textOnly": false}, {"id": "p03", "file": "assets/kitchen-i-03.jpg", "categoryId": "kitchen-i", "category": "주방 ㅡ자", "sub": "ㅡ자", "pyeong": "30평대", "title": "종로구 인왕산아이파크 33평", "note": "한 줄로 길게 배치한 ㅡ자 주방", "postUrl": "https://blog.naver.com/sohee_home/224346280867", "textOnly": false}, {"id": "p04", "file": "assets/kitchen-i-04.jpg", "categoryId": "kitchen-i", "category": "주방 ㅡ자", "sub": "ㅡ자", "pyeong": "20평대", "title": "성북구 삼부컨비니언 24평", "note": "한 줄로 길게 배치한 ㅡ자 주방", "postUrl": "https://blog.naver.com/sohee_home/224443680725", "textOnly": false}, {"id": "p05", "file": "assets/kitchen-i-05.jpg", "categoryId": "kitchen-i", "category": "주방 ㅡ자", "sub": "ㅡ자", "pyeong": "20평대", "title": "노원구 꿈의숲SK뷰 26평 B타입", "note": "한 줄로 길게 배치한 ㅡ자 주방", "postUrl": "https://blog.naver.com/sohee_home/223975970151", "textOnly": false}, {"id": "p07", "file": "assets/kitchen-i-07.jpg", "categoryId": "kitchen-i", "category": "주방 ㅡ자", "sub": "ㅡ자", "pyeong": "20평대", "title": "성동구 청계현대 24평 B타입", "note": "한 줄로 길게 배치한 ㅡ자 주방", "postUrl": "https://blog.naver.com/sohee_home/223888760121", "textOnly": false}, {"id": "p08", "file": "assets/kitchen-i-08.jpg", "categoryId": "kitchen-i", "category": "주방 ㅡ자", "sub": "ㅡ자", "pyeong": "20평대", "title": "성동구 센트라스 26평 F타입", "note": "한 줄로 길게 배치한 ㅡ자 주방", "postUrl": "https://blog.naver.com/sohee_home/223390030299", "textOnly": false}, {"id": "p09", "file": "assets/kitchen-l-01.jpg", "categoryId": "kitchen-l", "category": "주방 ㄱ자", "sub": "ㄱ자", "pyeong": "30평대", "title": "성북구 꿈의숲대명루첸 33평", "note": "ㄱ자로 꺾이는 주방과 수납", "postUrl": "https://blog.naver.com/sohee_home/224412646802", "textOnly": false}, {"id": "p10", "file": "assets/kitchen-l-02.jpg", "categoryId": "kitchen-l", "category": "주방 ㄱ자", "sub": "ㄱ자", "pyeong": "30평대", "title": "성북구 월곡대림샹그레빌 32평 B타입", "note": "ㄱ자로 꺾이는 주방과 수납", "postUrl": "https://blog.naver.com/sohee_home/224463532241", "textOnly": false}, {"id": "p12", "file": "assets/kitchen-l-04.jpg", "categoryId": "kitchen-l", "category": "주방 ㄱ자", "sub": "ㄱ자", "pyeong": "30평대", "title": "성북구 돈암삼성 31평", "note": "ㄱ자로 꺾이는 주방과 수납", "postUrl": "https://blog.naver.com/sohee_home/224415184524", "textOnly": false}, {"id": "p13", "file": "assets/kitchen-l-05.jpg", "categoryId": "kitchen-l", "category": "주방 ㄱ자", "sub": "ㄱ자", "pyeong": "30평대", "title": "서대문구 홍제삼성래미안 31평", "note": "ㄱ자로 꺾이는 주방과 수납", "postUrl": "https://blog.naver.com/sohee_home/224408152990", "textOnly": false}, {"id": "p14", "file": "assets/kitchen-l-06.jpg", "categoryId": "kitchen-l", "category": "주방 ㄱ자", "sub": "ㄱ자", "pyeong": "20평대", "title": "성북구 정릉스카이쌍용 26평", "note": "ㄱ자로 꺾이는 주방과 수납", "postUrl": "https://blog.naver.com/sohee_home/224368793376", "textOnly": false}, {"id": "p15", "file": "assets/kitchen-l-07.jpg", "categoryId": "kitchen-l", "category": "주방 ㄱ자", "sub": "ㄱ자", "pyeong": "20평대", "title": "성북구 돈암현대 29평 A타입", "note": "ㄱ자로 꺾이는 주방과 수납", "postUrl": "https://blog.naver.com/sohee_home/224262296024", "textOnly": false}, {"id": "p16", "file": "assets/kitchen-u-01.jpg", "categoryId": "kitchen-u", "category": "주방 ㄷ자", "sub": "ㄷ자", "pyeong": "20평대", "title": "성북구 하월곡아남 23평", "note": "삼면을 감싸는 ㄷ자 주방", "postUrl": "https://blog.naver.com/sohee_home/224438862965", "textOnly": false}, {"id": "p17", "file": "assets/kitchen-u-02.jpg", "categoryId": "kitchen-u", "category": "주방 ㄷ자", "sub": "ㄷ자", "pyeong": "30평대", "title": "성북구 꿈의숲대명루첸 33평", "note": "삼면을 감싸는 ㄷ자 주방", "postUrl": "https://blog.naver.com/sohee_home/224298862888", "textOnly": false}, {"id": "p18", "file": "assets/kitchen-u-03.jpg", "categoryId": "kitchen-u", "category": "주방 ㄷ자", "sub": "ㄷ자", "pyeong": "30평대", "title": "성동구 옥수파크힐스 33평 A타입", "note": "삼면을 감싸는 ㄷ자 주방", "postUrl": "https://blog.naver.com/sohee_home/223712458339", "textOnly": false}, {"id": "p19", "file": "assets/kitchen-u-04.jpg", "categoryId": "kitchen-u", "category": "주방 ㄷ자", "sub": "ㄷ자", "pyeong": "30평대", "title": "성북구 길음뉴타운3단지 33평", "note": "삼면을 감싸는 ㄷ자 주방", "postUrl": "https://blog.naver.com/sohee_home/224188650318", "textOnly": false}, {"id": "p48", "file": "assets/kitchen-u-05.jpg", "categoryId": "kitchen-u", "category": "주방 ㄷ자", "sub": "ㄷ자", "pyeong": "30평대", "title": "동대문구 전농삼성 33평", "note": "삼면을 감싸는 ㄷ자 주방", "postUrl": "https://blog.naver.com/sohee_home/224493305924", "textOnly": false}, {"id": "p20", "file": "assets/fan-01.jpg", "categoryId": "fan", "category": "실링팬", "sub": "", "pyeong": "30평대", "title": "성북구 돈암삼성 31평", "note": "실링팬을 설치한 거실", "postUrl": "https://blog.naver.com/sohee_home/224415184524", "textOnly": false}, {"id": "p21", "file": "assets/fan-02.jpg", "categoryId": "fan", "category": "실링팬", "sub": "", "pyeong": "30평대", "title": "서대문구 홍제삼성래미안 31평", "note": "실링팬을 설치한 거실", "postUrl": "https://blog.naver.com/sohee_home/224408152990", "textOnly": false}, {"id": "p22", "file": "assets/fan-03.jpg", "categoryId": "fan", "category": "실링팬", "sub": "", "pyeong": "20평대", "title": "성북구 돈암현대 29평 A타입", "note": "실링팬을 설치한 거실", "postUrl": "https://blog.naver.com/sohee_home/224262296024", "textOnly": false}, {"id": "p23", "file": "assets/fan-04.jpg", "categoryId": "fan", "category": "실링팬", "sub": "", "pyeong": "20평대", "title": "노원구 꿈의숲SK뷰 26평 B타입", "note": "실링팬을 설치한 거실", "postUrl": "https://blog.naver.com/sohee_home/223975970151", "textOnly": false}, {"id": "p24", "file": "assets/fan-05.jpg", "categoryId": "fan", "category": "실링팬", "sub": "", "pyeong": "30평대", "title": "성동구 성수롯데캐슬파크 38평", "note": "실링팬을 설치한 거실", "postUrl": "https://blog.naver.com/sohee_home/223690116648", "textOnly": false}, {"id": "p25", "file": "assets/fan-06.jpg", "categoryId": "fan", "category": "실링팬", "sub": "", "pyeong": "20평대", "title": "성동구 금호자이 24평 A타입", "note": "실링팬을 설치한 거실", "postUrl": "https://blog.naver.com/sohee_home/223389475894", "textOnly": false}, {"id": "p26", "file": "assets/ac-01.jpg", "categoryId": "ac", "category": "시스템에어컨단내림", "sub": "", "pyeong": "50평대", "title": "남양주시 금곡GS 50평", "note": "시스템에어컨 단내림 천장", "postUrl": "https://blog.naver.com/sohee_home/224276288362", "textOnly": false}, {"id": "p27", "file": "assets/ac-02.jpg", "categoryId": "ac", "category": "시스템에어컨단내림", "sub": "", "pyeong": "30평대", "title": "종로구 인왕산아이파크 33평", "note": "시스템에어컨 단내림 천장", "postUrl": "https://blog.naver.com/sohee_home/224220158006", "textOnly": false}, {"id": "p28", "file": "assets/ac-03.jpg", "categoryId": "ac", "category": "시스템에어컨단내림", "sub": "", "pyeong": "30평대", "title": "종로구 인왕산아이파크 33평", "note": "시스템에어컨 단내림 천장", "postUrl": "https://blog.naver.com/sohee_home/224346280867", "textOnly": false}, {"id": "p29", "file": "assets/ac-04.jpg", "categoryId": "ac", "category": "시스템에어컨단내림", "sub": "", "pyeong": "40평대", "title": "성동구 금호삼성래미안 42평", "note": "시스템에어컨 단내림 천장", "postUrl": "https://blog.naver.com/sohee_home/223391984324", "textOnly": false}, {"id": "p30", "file": "assets/ac-05.jpg", "categoryId": "ac", "category": "시스템에어컨단내림", "sub": "", "pyeong": "20평대", "title": "성북구 하월곡아남 23평", "note": "시스템에어컨 단내림 천장", "postUrl": "https://blog.naver.com/sohee_home/224438862965", "textOnly": false}, {"id": "p31", "file": "assets/ac-06.jpg", "categoryId": "ac", "category": "시스템에어컨단내림", "sub": "", "pyeong": "30평대", "title": "송파구 잠실엘스 33평 B타입", "note": "시스템에어컨 단내림 천장", "postUrl": "https://blog.naver.com/sohee_home/223392923158", "textOnly": false}, {"id": "p32", "file": "assets/bath-shower-01.jpg", "categoryId": "bath-shower", "category": "욕실 샤워형(욕조X)", "sub": "샤워형", "pyeong": "20평대", "title": "성북구 하월곡아남 23평", "note": "욕조 없이 샤워부로 구성한 욕실", "postUrl": "https://blog.naver.com/sohee_home/224438862965", "textOnly": false}, {"id": "p33", "file": "assets/bath-shower-02.jpg", "categoryId": "bath-shower", "category": "욕실 샤워형(욕조X)", "sub": "샤워형", "pyeong": "20평대", "title": "노원구 꿈의숲SK뷰 26평 B타입", "note": "욕조 없이 샤워부로 구성한 욕실", "postUrl": "https://blog.naver.com/sohee_home/223975970151", "textOnly": false}, {"id": "p34", "file": "assets/bath-shower-03.jpg", "categoryId": "bath-shower", "category": "욕실 샤워형(욕조X)", "sub": "샤워형", "pyeong": "30평대", "title": "성북구 꿈의숲대명루첸 33평", "note": "욕조 없이 샤워부로 구성한 욕실", "postUrl": "https://blog.naver.com/sohee_home/224298862888", "textOnly": false}, {"id": "p35", "file": "assets/bath-shower-04.jpg", "categoryId": "bath-shower", "category": "욕실 샤워형(욕조X)", "sub": "샤워형", "pyeong": "30평대", "title": "서대문구 홍제삼성래미안 31평", "note": "욕조 없이 샤워부로 구성한 욕실", "postUrl": "https://blog.naver.com/sohee_home/224408152990", "textOnly": false}, {"id": "p36", "file": "assets/bath-shower-05.jpg", "categoryId": "bath-shower", "category": "욕실 샤워형(욕조X)", "sub": "샤워형", "pyeong": "50평대", "title": "송파구 레이크팰리스 50평", "note": "욕조 없이 샤워부로 구성한 욕실", "postUrl": "https://blog.naver.com/sohee_home/223911423108", "textOnly": false}, {"id": "p37", "file": "assets/bath-shower-06.jpg", "categoryId": "bath-shower", "category": "욕실 샤워형(욕조X)", "sub": "샤워형", "pyeong": "20평대", "title": "성동구 센트라스 26평 F타입", "note": "욕조 없이 샤워부로 구성한 욕실", "postUrl": "https://blog.naver.com/sohee_home/223390030299", "textOnly": false}, {"id": "p38", "file": "assets/bath-tub-01.jpg", "categoryId": "bath-tub", "category": "욕실 욕조형", "sub": "욕조형", "pyeong": "20평대", "title": "성동구 청계현대 24평 B타입", "note": "욕조와 세면대를 함께 둔 욕실", "postUrl": "https://blog.naver.com/sohee_home/223888760121", "textOnly": false}, {"id": "p39", "file": "assets/bath-tub-02.jpg", "categoryId": "bath-tub", "category": "욕실 욕조형", "sub": "욕조형", "pyeong": "30평대", "title": "성북구 꿈의숲대명루첸 33평", "note": "욕조와 세면대를 함께 둔 욕실", "postUrl": "https://blog.naver.com/sohee_home/224298862888", "textOnly": false}, {"id": "p40", "file": "assets/bath-tub-03.jpg", "categoryId": "bath-tub", "category": "욕실 욕조형", "sub": "욕조형", "pyeong": "30평대", "title": "종로구 인왕산아이파크 33평", "note": "까만 타일과 욕조를 함께 둔 욕실", "postUrl": "https://blog.naver.com/sohee_home/224346280867", "textOnly": false}, {"id": "p41", "file": "assets/bath-tub-04.jpg", "categoryId": "bath-tub", "category": "욕실 욕조형", "sub": "욕조형", "pyeong": "30평대", "title": "성동구 텐즈힐 33평 D타입", "note": "욕조와 세면대를 함께 둔 욕실", "postUrl": "https://blog.naver.com/sohee_home/223706007725", "textOnly": false}, {"id": "p42", "file": "assets/door-01.jpg", "categoryId": "door", "category": "현관", "sub": "", "pyeong": "20평대", "title": "성북구 하월곡아남 23평", "note": "닫힌 현관 중문과 수납장", "postUrl": "https://blog.naver.com/sohee_home/224438862965", "textOnly": false}, {"id": "p42-2", "file": "assets/door-01-2.jpg", "categoryId": "door", "category": "현관", "sub": "", "pyeong": "20평대", "title": "성북구 하월곡아남 23평", "note": "중문을 열었을 때 보이는 현관", "postUrl": "https://blog.naver.com/sohee_home/224438862965", "textOnly": false}, {"id": "p43", "file": "assets/door-02.jpg", "categoryId": "door", "category": "현관", "sub": "", "pyeong": "30평대", "title": "성북구 돈암삼성 31평", "note": "현관 수납장과 유리 중문", "postUrl": "https://blog.naver.com/sohee_home/224415184524", "textOnly": false}, {"id": "p43-2", "file": "assets/door-02-2.jpg", "categoryId": "door", "category": "현관", "sub": "", "pyeong": "30평대", "title": "성북구 돈암삼성 31평", "note": "닫힌 유리 중문", "postUrl": "https://blog.naver.com/sohee_home/224415184524", "textOnly": false}, {"id": "p44", "file": "assets/door-03.jpg", "categoryId": "door", "category": "현관", "sub": "", "pyeong": "30평대", "title": "서대문구 홍제삼성래미안 31평", "note": "현관 도어와 전신거울", "postUrl": "https://blog.naver.com/sohee_home/224408152990", "textOnly": false}, {"id": "p44-2", "file": "assets/door-03-2.jpg", "categoryId": "door", "category": "현관", "sub": "", "pyeong": "30평대", "title": "서대문구 홍제삼성래미안 31평", "note": "현관 수납장과 중문", "postUrl": "https://blog.naver.com/sohee_home/224408152990", "textOnly": false}, {"id": "p44-3", "file": "assets/door-03-3.jpg", "categoryId": "door", "category": "현관", "sub": "", "pyeong": "30평대", "title": "서대문구 홍제삼성래미안 31평", "note": "거실에서 바라본 현관 중문", "postUrl": "https://blog.naver.com/sohee_home/224408152990", "textOnly": false}, {"id": "p45", "file": "assets/door-04.jpg", "categoryId": "door", "category": "현관", "sub": "", "pyeong": "30평대", "title": "성북구 월곡대림샹그레빌 32평 B타입", "note": "닫힌 블랙 중문", "postUrl": "https://blog.naver.com/sohee_home/224463532241", "textOnly": false}, {"id": "p45-2", "file": "assets/door-04-2.jpg", "categoryId": "door", "category": "현관", "sub": "", "pyeong": "30평대", "title": "성북구 월곡대림샹그레빌 32평 B타입", "note": "중문을 열었을 때 보이는 현관", "postUrl": "https://blog.naver.com/sohee_home/224463532241", "textOnly": false}, {"id": "p45-3", "file": "assets/door-04-3.jpg", "categoryId": "door", "category": "현관", "sub": "", "pyeong": "30평대", "title": "성북구 월곡대림샹그레빌 32평 B타입", "note": "유리블럭과 블랙 중문", "postUrl": "https://blog.naver.com/sohee_home/224463532241", "textOnly": false}, {"id": "p46", "file": "assets/door-05.jpg", "categoryId": "door", "category": "현관", "sub": "", "pyeong": "30평대", "title": "종로구 인왕산아이파크 33평", "note": "현관 도어와 수납장", "postUrl": "https://blog.naver.com/sohee_home/224220158006", "textOnly": false}, {"id": "p46-2", "file": "assets/door-05-2.jpg", "categoryId": "door", "category": "현관", "sub": "", "pyeong": "30평대", "title": "종로구 인왕산아이파크 33평", "note": "닫힌 슬라이딩 중문", "postUrl": "https://blog.naver.com/sohee_home/224220158006", "textOnly": false}, {"id": "p47", "file": "assets/door-06.jpg", "categoryId": "door", "category": "현관", "sub": "", "pyeong": "20평대", "title": "성동구 청계현대 24평 B타입", "note": "아치 유리 현관 도어", "postUrl": "https://blog.naver.com/sohee_home/223888760121", "textOnly": false}, {"id": "p47-2", "file": "assets/door-06-2.jpg", "categoryId": "door", "category": "현관", "sub": "", "pyeong": "20평대", "title": "성동구 청계현대 24평 B타입", "note": "도어를 열었을 때", "postUrl": "https://blog.naver.com/sohee_home/223888760121", "textOnly": false}];
+
+  const CATEGORIES = [];
+
+  let currentCat = "mood";
+
+  function esc(text) {
+    return String(text == null ? "" : text)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  const catButtons = document.querySelectorAll(".cat-btn");
+  const feedContainer = document.getElementById("feedContainer");
+  const qaPanel = document.getElementById("qaPanel");
+  const directionsPanel = document.getElementById("directionsPanel");
+
+  const CARD_SHOT = {
+    file: "./card.jpg?v=2",
+    kind: "card",
+    portrait: true,
+    category: "요즘인테리어",
+    sub: "명함",
+    title: "권지헌 대표 명함",
+    note: "연락처·이메일·사무실 주소가 담겨 있습니다."
+  };
+  const replayBtn = document.getElementById("videoReplay");
+  if (replayBtn) {
+    replayBtn.addEventListener("click", () => {
+      const img = document.getElementById("entranceGuide");
+      if (!img || !img.parentNode) return;
+      // img 요소를 새로 갈아 끼워 반복 재생을 처음부터 다시 시작
+      img.parentNode.replaceChild(img.cloneNode(false), img);
+    });
+  }
+
+  function switchTab(catId) {
+    currentCat = catId;
+    catButtons.forEach(b => b.classList.toggle("active", b.dataset.cat === catId));
+    render();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function render() {
+    if (currentCat === "qa") {
+      feedContainer.classList.add("hidden");
+      directionsPanel.classList.add("hidden");
+      qaPanel.classList.remove("hidden");
+      return;
+    }
+    if (currentCat === "directions") {
+      feedContainer.classList.add("hidden");
+      qaPanel.classList.add("hidden");
+      directionsPanel.classList.remove("hidden");
+      return;
+    }
+
+    qaPanel.classList.add("hidden");
+    directionsPanel.classList.add("hidden");
+    feedContainer.classList.remove("hidden");
+    feedContainer.innerHTML = "";
+
+    if (currentCat === "mood") {
+      const sec = document.createElement("section");
+      sec.className = "cat-section";
+      sec.innerHTML = `
+        <div class="sec-head">
+          <h2 class="sec-title">✨ 요즘무드</h2>
+          <span class="sec-count">2025–2026 MOOD</span>
+        </div>
+      `;
+
+      const moodPhotos = [
+        { file: "./p1.jpg", cls: "hero-wide", category: "✨ 요즘무드", sub: "", title: "요즘무드 1", note: "오늘의집 요즘인테리어 시공사례", postUrl: "https://o2o.ohou.se/partner/myhome/22569338?type=portfolios" },
+        { file: "./p2.jpg", cls: "tall", category: "✨ 요즘무드", sub: "", title: "요즘무드 2", note: "오늘의집 요즘인테리어 시공사례", postUrl: "https://o2o.ohou.se/partner/myhome/22569338?type=portfolios" },
+        { file: "./p3.jpg", cls: "extra-tall", category: "✨ 요즘무드", sub: "", title: "요즘무드 3", note: "오늘의집 요즘인테리어 시공사례", postUrl: "https://o2o.ohou.se/partner/myhome/22569338?type=portfolios" },
+        { file: "./p4.jpg", cls: "square", category: "✨ 요즘무드", sub: "", title: "요즘무드 4", note: "오늘의집 요즘인테리어 시공사례", postUrl: "https://o2o.ohou.se/partner/myhome/22569338?type=portfolios" },
+        { file: "./p5.jpg", cls: "wide", category: "✨ 요즘무드", sub: "", title: "요즘무드 5", note: "오늘의집 요즘인테리어 시공사례", postUrl: "https://o2o.ohou.se/partner/myhome/22569338?type=portfolios" },
+        { file: "./p6.jpg", cls: "pano", category: "✨ 요즘무드", sub: "", title: "요즘무드 6", note: "오늘의집 요즘인테리어 시공사례", postUrl: "https://o2o.ohou.se/partner/myhome/22569338?type=portfolios" }
+      ];
+
+      const pinWrap = document.createElement("div");
+      pinWrap.className = "mood-pinterest";
+
+      const makeItem = (idx) => {
+        const p = moodPhotos[idx];
+        const el = document.createElement("div");
+        el.className = `pin-item ${p.cls}`;
+        el.innerHTML = `<img src="${p.file}" alt="${p.title}" loading="lazy">`;
+        el.addEventListener("click", () => openLightbox(moodPhotos, idx));
+        return el;
+      };
+
+      pinWrap.appendChild(makeItem(0));
+      const grid = document.createElement("div");
+      grid.className = "pin-grid";
+      const colL = document.createElement("div");
+      colL.className = "pin-col";
+      colL.appendChild(makeItem(1));
+      colL.appendChild(makeItem(3));
+      const colR = document.createElement("div");
+      colR.className = "pin-col";
+      colR.appendChild(makeItem(2));
+      colR.appendChild(makeItem(4));
+      grid.appendChild(colL);
+      grid.appendChild(colR);
+      pinWrap.appendChild(grid);
+      pinWrap.appendChild(makeItem(5));
+
+      sec.appendChild(pinWrap);
+
+      feedContainer.appendChild(sec);
+      return;
+    }
+
+    const cat = CATEGORIES.find(c => c.id === currentCat);
+    if (!cat) return;
+
+    const allInCat = CATALOG.filter(item => item.categoryId === cat.id);
+    const withPhoto = allInCat.filter(i => !i.textOnly && i.file);
+    const textOnly = allInCat.filter(i => i.textOnly || !i.file);
+
+    // 같은 현장(postUrl) 사진은 카드 1장으로 묶고, 카드 안에서 가로로 넘겨 봄
+    const groups = [];
+    withPhoto.forEach(item => {
+      const key = item.postUrl ? "post:" + item.postUrl : "item:" + item.id;
+      let group = groups.find(g => g.key === key);
+      if (!group) {
+        group = { key, items: [] };
+        groups.push(group);
+      }
+      group.items.push(item);
+    });
+
+    const siteCount = groups.length + new Set(textOnly.map(t => t.title)).size;
+    const countLabel = siteCount + "개 현장" + (withPhoto.length > siteCount ? " (" + withPhoto.length + "컷)" : "");
+
+    const sec = document.createElement("section");
+    sec.className = "cat-section";
+
+    const head = document.createElement("div");
+    head.className = "sec-head";
+    head.innerHTML = `
+      <h2 class="sec-title">${cat.label}</h2>
+      <span class="sec-count">${countLabel}</span>
+    `;
+    sec.appendChild(head);
+
+    if (groups.length > 0) {
+      const grid = document.createElement("div");
+      grid.className = "grid";
+      groups.forEach(group => {
+        const first = group.items[0];
+        const multi = group.items.length > 1;
+        const altOf = it => esc(it.title) + (it.note ? " - " + esc(it.note) : "");
+        const card = document.createElement("article");
+        card.className = cat.id === "door" ? "card is-portrait" : "card";
+
+        if (multi) {
+          card.innerHTML = `
+            <div class="thumb-wrap">
+              <div class="shot-track" role="group" aria-label="${esc(first.title)} 사진 ${group.items.length}장">
+                ${group.items.map(it => `<div class="shot-slide"><img src="${it.file}" alt="${altOf(it)}" loading="lazy" draggable="false"></div>`).join("")}
+              </div>
+              ${first.sub ? `<div class="badge-row"><span class="badge">${esc(first.sub)}</span></div>` : ""}
+              <div class="shot-counter">1 / ${group.items.length}</div>
+              <button class="shot-nav prev" type="button" aria-label="이전 사진" tabindex="-1">‹</button>
+              <button class="shot-nav next" type="button" aria-label="다음 사진" tabindex="-1">›</button>
+              <div class="shot-dots">${group.items.map((_, i) => `<span class="${i === 0 ? "on" : ""}"></span>`).join("")}</div>
+            </div>
+            <div class="card-body">
+              <div class="card-title">${esc(first.title)}</div>
+            </div>
+          `;
+        } else {
+          card.innerHTML = `
+            <div class="thumb-wrap">
+              <img src="${first.file}" alt="${altOf(first)}" loading="lazy">
+              ${first.sub ? `<div class="badge-row"><span class="badge">${esc(first.sub)}</span></div>` : ""}
+            </div>
+            <div class="card-body">
+              <div class="card-title">${esc(first.title)}</div>
+            </div>
+          `;
+        }
+
+        let cur = 0;
+        if (multi) {
+          const track = card.querySelector(".shot-track");
+          const counterEl = card.querySelector(".shot-counter");
+          const dotEls = Array.from(card.querySelectorAll(".shot-dots span"));
+
+          const setActive = i => {
+            const n = Math.max(0, Math.min(group.items.length - 1, i));
+            if (n === cur) return;
+            cur = n;
+            counterEl.textContent = (cur + 1) + " / " + group.items.length;
+            dotEls.forEach((d, k) => d.classList.toggle("on", k === cur));
+          };
+
+          let rafId = null;
+          let lockUntil = 0;
+          track.addEventListener("scroll", () => {
+            if (rafId) return;
+            rafId = requestAnimationFrame(() => {
+              rafId = null;
+              if (Date.now() < lockUntil) return;
+              const w = track.clientWidth || 1;
+              setActive(Math.round(track.scrollLeft / w));
+            });
+          }, { passive: true });
+
+          const go = i => {
+            const n = Math.max(0, Math.min(group.items.length - 1, i));
+            lockUntil = Date.now() + 600;
+            setActive(n);
+            track.scrollTo({ left: n * track.clientWidth, behavior: "smooth" });
+          };
+          const prevBtn = card.querySelector(".shot-nav.prev");
+          const nextBtn = card.querySelector(".shot-nav.next");
+          prevBtn.addEventListener("click", e => { e.stopPropagation(); go(cur - 1); });
+          nextBtn.addEventListener("click", e => { e.stopPropagation(); go(cur + 1); });
+
+          // 스와이프로 넘긴 직후의 클릭은 확대창으로 넘기지 않음
+          let touchStart = null;
+          let swallowClick = false;
+          card.addEventListener("touchstart", e => {
+            const t = e.touches[0];
+            touchStart = t ? { x: t.clientX, y: t.clientY } : null;
+          }, { passive: true });
+          card.addEventListener("touchend", e => {
+            const t = e.changedTouches[0];
+            if (touchStart && t) {
+              const dx = t.clientX - touchStart.x;
+              const dy = t.clientY - touchStart.y;
+              if (Math.abs(dx) > 8 || Math.abs(dy) > 8) {
+                swallowClick = true;
+                setTimeout(() => { swallowClick = false; }, 400);
+              }
+            }
+            touchStart = null;
+          }, { passive: true });
+          card.addEventListener("click", () => {
+            if (swallowClick) return;
+            openLightbox(group.items, cur);
+          });
+        } else {
+          card.addEventListener("click", () => openLightbox(group.items, 0));
+        }
+
+        grid.appendChild(card);
+      });
+      sec.appendChild(grid);
+    }
+
+    if (textOnly.length > 0) {
+      const more = document.createElement("div");
+      more.className = "more-box";
+      more.innerHTML = `<div class="more-head">동일 카테고리 추가 현장 (${textOnly.length}곳 · 누르면 블로그 시공사례로 이동)</div>`;
+      const links = document.createElement("div");
+      links.className = "more-links";
+      textOnly.forEach(t => {
+        const a = document.createElement("a");
+        a.className = "more-chip";
+        a.href = t.postUrl;
+        a.innerHTML = `<span>${t.title}</span><span>↗</span>`;
+        links.appendChild(a);
+      });
+      more.appendChild(links);
+      sec.appendChild(more);
+    }
+
+    feedContainer.appendChild(sec);
+  }
+
+  catButtons.forEach(btn => {
+    btn.addEventListener("click", () => switchTab(btn.dataset.cat));
+  });
+
+  // Lightbox Modal (같은 현장 여러 컷은 모달 안에서도 좌우로 넘김)
+  const modal = document.getElementById("lightboxModal");
+  const modalStage = document.getElementById("modalStage");
+  const modalImg = document.getElementById("modalImg");
+  const modalMeta = document.getElementById("modalMeta");
+  const modalTitle = document.getElementById("modalTitle");
+  const modalNote = document.getElementById("modalNote");
+  const modalCounter = document.getElementById("modalCounter");
+  const modalPrev = document.getElementById("modalPrev");
+  const modalNext = document.getElementById("modalNext");
+
+  let lbItems = [];
+  let lbIndex = 0;
+
+  function openLightbox(items, index) {
+    if (!items || !items.length) return;
+    lbItems = items;
+    lbIndex = Math.max(0, Math.min(items.length - 1, index || 0));
+    paintLightbox();
+    modal.classList.remove("hidden");
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeLightbox() {
+    modal.classList.add("hidden");
+    const sheetEl = document.getElementById("cardSheet");
+    if (!sheetEl || sheetEl.classList.contains("hidden")) document.body.style.overflow = "";
+  }
+
+  function paintLightbox() {
+    const p = lbItems[lbIndex];
+    if (!p) return;
+    modalStage.classList.toggle("is-portrait", p.categoryId === "door" || p.portrait === true);
+    modalImg.src = p.file;
+    modalImg.alt = p.title + (p.note ? " - " + p.note : "");
+    modalMeta.textContent = [p.category, p.sub].filter(Boolean).join(" · ");
+    modalTitle.textContent = p.title;
+    modalNote.textContent = p.note || "";
+    modalNote.style.display = p.note ? "block" : "none";
+
+    const multi = lbItems.length > 1;
+    modalCounter.textContent = (lbIndex + 1) + " / " + lbItems.length;
+    modalCounter.style.display = multi ? "block" : "none";
+    modalPrev.style.display = multi ? "flex" : "none";
+    modalNext.style.display = multi ? "flex" : "none";
+    modalPrev.style.opacity = lbIndex === 0 ? "0.3" : "1";
+    modalNext.style.opacity = lbIndex === lbItems.length - 1 ? "0.3" : "1";
+
+    [lbIndex - 1, lbIndex + 1].forEach(i => {
+      if (lbItems[i]) { const im = new Image(); im.src = lbItems[i].file; }
+    });
+  }
+
+  function lbGo(delta) {
+    const next = lbIndex + delta;
+    if (next < 0 || next >= lbItems.length) return;
+    lbIndex = next;
+    paintLightbox();
+  }
+
+  modalPrev.addEventListener("click", e => { e.stopPropagation(); lbGo(-1); });
+  modalNext.addEventListener("click", e => { e.stopPropagation(); lbGo(1); });
+  document.getElementById("modalCloseBtn").addEventListener("click", closeLightbox);
+  modal.addEventListener("click", e => { if (e.target === modal) closeLightbox(); });
+
+  let stageTouch = null;
+  modalStage.addEventListener("touchstart", e => {
+    const t = e.touches[0];
+    stageTouch = t ? { x: t.clientX, y: t.clientY } : null;
+  }, { passive: true });
+  modalStage.addEventListener("touchend", e => {
+    const t = e.changedTouches[0];
+    if (stageTouch && t) {
+      const dx = t.clientX - stageTouch.x;
+      const dy = t.clientY - stageTouch.y;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.3) lbGo(dx < 0 ? 1 : -1);
+    }
+    stageTouch = null;
+  }, { passive: true });
+
+  document.addEventListener("keydown", e => {
+    if (modal.classList.contains("hidden")) return;
+    if (e.key === "Escape") closeLightbox();
+    else if (e.key === "ArrowRight") lbGo(1);
+    else if (e.key === "ArrowLeft") lbGo(-1);
+  });
+
+  // 명함 & 오시는 길: 길게 눌러 복사 · 이동 · 확대
+  // (이 화면에서는 자동 복사가 막혀 있어, 복사할 내용을 그대로 보여 주고 길게 눌러 복사하게 합니다)
+  function revealCopyText(btn) {
+    const box = document.getElementById(btn.dataset.target);
+    if (!box) return;
+    const textEl = box.querySelector(".copy-text");
+    const hintEl = box.querySelector(".copy-hint");
+    textEl.textContent = btn.dataset.showText || "";
+    hintEl.textContent = btn.dataset.hint || "아래 내용을 길게 눌러 복사해 주세요";
+    box.classList.remove("hidden");
+    try {
+      const range = document.createRange();
+      range.selectNodeContents(textEl);
+      const sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+    } catch (e) { /* 선택이 안 되면 길게 눌러 복사 */ }
+    box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+
+  document.querySelectorAll("[data-show-text]").forEach(btn => {
+    btn.addEventListener("click", () => revealCopyText(btn));
+  });
+
+  document.querySelectorAll("[data-goto]").forEach(btn => {
+    btn.addEventListener("click", () => switchTab(btn.dataset.goto));
+  });
+
+  const cardShot = document.getElementById("cardShot");
+  cardShot.addEventListener("click", () => openLightbox([CARD_SHOT], 0));
+  cardShot.addEventListener("keydown", e => {
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openLightbox([CARD_SHOT], 0); }
+  });
+
+
+  // 상단 🪪 명함 버튼 → 어느 탭에서든 명함 시트를 바로 열기
+  const cardSheet = document.getElementById("cardSheet");
+  const cardSheetClose = document.getElementById("cardSheetClose");
+  const cardTopBtn = document.getElementById("cardTopBtn");
+
+  function openCardSheet() {
+    cardSheet.classList.remove("hidden");
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeCardSheet() {
+    cardSheet.classList.add("hidden");
+    if (modal.classList.contains("hidden")) document.body.style.overflow = "";
+  }
+
+  cardTopBtn.addEventListener("click", openCardSheet);
+  cardSheetClose.addEventListener("click", closeCardSheet);
+  cardSheet.querySelectorAll("[data-sheet-close]").forEach(el => el.addEventListener("click", closeCardSheet));
+  document.addEventListener("keydown", e => {
+    if (cardSheet.classList.contains("hidden")) return;
+    if (e.key === "Escape" && modal.classList.contains("hidden")) closeCardSheet();
+  });
+
+  render();
+</script>
+</body>
+</html>
