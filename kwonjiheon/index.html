@@ -1199,7 +1199,16 @@
         { file: "./p3.jpg", cls: "extra-tall", category: "✨ 요즘무드", sub: "", title: "요즘무드 3", note: "오늘의집 요즘인테리어 시공사례", postUrl: "https://o2o.ohou.se/partner/myhome/22569338?type=portfolios" },
         { file: "./p4.jpg", cls: "square", category: "✨ 요즘무드", sub: "", title: "요즘무드 4", note: "오늘의집 요즘인테리어 시공사례", postUrl: "https://o2o.ohou.se/partner/myhome/22569338?type=portfolios" },
         { file: "./p5.jpg", cls: "wide", category: "✨ 요즘무드", sub: "", title: "요즘무드 5", note: "오늘의집 요즘인테리어 시공사례", postUrl: "https://o2o.ohou.se/partner/myhome/22569338?type=portfolios" },
-        { file: "./p6.jpg", cls: "pano", category: "✨ 요즘무드", sub: "", title: "요즘무드 6", note: "오늘의집 요즘인테리어 시공사례", postUrl: "https://o2o.ohou.se/partner/myhome/22569338?type=portfolios" }
+        { file: "./p6.jpg", cls: "pano", category: "✨ 요즘무드", sub: "", title: "요즘무드 6", note: "오늘의집 요즘인테리어 시공사례", postUrl: "https://o2o.ohou.se/partner/myhome/22569338?type=portfolios" },
+        { file: "./p7.jpg", cls: "wide", category: "✨ 요즘무드", sub: "", title: "옥수하이츠 32평 거실", note: "오늘의집 요즘인테리어 시공사례", postUrl: "https://o2o.ohou.se/partner/myhome/22569338?type=portfolios" },
+        { file: "./p8.jpg", cls: "square", category: "✨ 요즘무드", sub: "", title: "옥수하이츠 32평 주방", note: "오늘의집 요즘인테리어 시공사례", postUrl: "https://o2o.ohou.se/partner/myhome/22569338?type=portfolios" },
+        { file: "./p9.jpg", cls: "extra-tall", category: "✨ 요즘무드", sub: "", title: "옥수하이츠 32평 욕실", note: "오늘의집 요즘인테리어 시공사례", postUrl: "https://o2o.ohou.se/partner/myhome/22569338?type=portfolios" },
+        { file: "./p10.jpg", cls: "hero-wide", category: "✨ 요즘무드", sub: "", title: "구리갈매 39평 거실", note: "오늘의집 요즘인테리어 시공사례", postUrl: "https://o2o.ohou.se/partner/myhome/22569338?type=portfolios" },
+        { file: "./p11.jpg", cls: "tall", category: "✨ 요즘무드", sub: "", title: "구리갈매 39평 주방", note: "오늘의집 요즘인테리어 시공사례", postUrl: "https://o2o.ohou.se/partner/myhome/22569338?type=portfolios" },
+        { file: "./p12.jpg", cls: "extra-tall", category: "✨ 요즘무드", sub: "", title: "구리갈매 39평 욕실", note: "오늘의집 요즘인테리어 시공사례", postUrl: "https://o2o.ohou.se/partner/myhome/22569338?type=portfolios" },
+        { file: "./p13.jpg", cls: "wide", category: "✨ 요즘무드", sub: "", title: "12평 빌라 거실·주방", note: "오늘의집 요즘인테리어 시공사례", postUrl: "https://o2o.ohou.se/partner/myhome/22569338?type=portfolios" },
+        { file: "./p14.jpg", cls: "extra-tall", category: "✨ 요즘무드", sub: "", title: "12평 빌라 욕실", note: "오늘의집 요즘인테리어 시공사례", postUrl: "https://o2o.ohou.se/partner/myhome/22569338?type=portfolios" },
+        { file: "./p15.jpg", cls: "square", category: "✨ 요즘무드", sub: "", title: "12평 빌라 침실", note: "오늘의집 요즘인테리어 시공사례", postUrl: "https://o2o.ohou.se/partner/myhome/22569338?type=portfolios" }
       ];
 
       const pinWrap = document.createElement("div");
@@ -1214,21 +1223,26 @@
         return el;
       };
 
+      const makeGrid = (leftIdxs, rightIdxs) => {
+        const g = document.createElement("div");
+        g.className = "pin-grid";
+        const cL = document.createElement("div");
+        cL.className = "pin-col";
+        leftIdxs.forEach(i => cL.appendChild(makeItem(i)));
+        const cR = document.createElement("div");
+        cR.className = "pin-col";
+        rightIdxs.forEach(i => cR.appendChild(makeItem(i)));
+        g.appendChild(cL);
+        g.appendChild(cR);
+        return g;
+      };
+
       pinWrap.appendChild(makeItem(0));
-      const grid = document.createElement("div");
-      grid.className = "pin-grid";
-      const colL = document.createElement("div");
-      colL.className = "pin-col";
-      colL.appendChild(makeItem(1));
-      colL.appendChild(makeItem(3));
-      const colR = document.createElement("div");
-      colR.className = "pin-col";
-      colR.appendChild(makeItem(2));
-      colR.appendChild(makeItem(4));
-      grid.appendChild(colL);
-      grid.appendChild(colR);
-      pinWrap.appendChild(grid);
+      pinWrap.appendChild(makeGrid([1, 3], [2, 4]));
       pinWrap.appendChild(makeItem(5));
+      pinWrap.appendChild(makeGrid([6, 8], [11, 7]));
+      pinWrap.appendChild(makeItem(9));
+      pinWrap.appendChild(makeGrid([10, 12], [13, 14]));
 
       sec.appendChild(pinWrap);
 
