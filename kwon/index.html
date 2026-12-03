@@ -920,7 +920,6 @@
       <button class="cat-btn active" data-cat="mood" type="button">✨ 요즘무드</button>
       <button class="cat-btn" data-cat="directions" type="button">📍 오시는 길</button>
       <button class="cat-btn" data-cat="qa" type="button">💬 인테리어 대표질문 Q&amp;A</button>
-      <button class="cat-btn consult-tab" data-cat="consult" type="button">📋 비대면인테리어상담신청</button>
     </nav>
   </div>
 
@@ -992,17 +991,6 @@
     </article>
   </section>
 
-  <section class="consult-panel hidden" id="consultPanel">
-    <span class="consult-badge">비대면 인테리어 상담</span>
-    <h2 class="consult-title">원하시는 공간 스타일을 고르셨다면,<br>비대면으로 편하게 상담을 신청해 주세요</h2>
-    <p class="consult-desc">
-      보신 시공사례 중 마음에 드는 구조(주방 형태, 실링팬, 시스템에어컨 단내림, 욕실 타입, 현관 중문, 우물천장, 드레스룸 등)를 함께 적어주시면 더 정확하고 빠르게 맞춤 상담을 도와드려요.
-    </p>
-    <a class="consult-cta" href="https://form.naver.com/response/8p9_zg5xMSoeTvcy3N9gug">
-      📋 비대면 인테리어 상담 신청서 작성하기 ↗
-    </a>
-  </section>
-
   <section class="info-panel hidden" id="directionsPanel">
     <div class="info-hero">
       <div class="info-kicker">YOSM INTERIOR · LOCATION</div>
@@ -1048,9 +1036,9 @@
   <div class="sticky-inner">
     <div class="sticky-text">
       <strong>마음에 드는 시안을 찾으셨나요?</strong>
-      <span>네이버 폼으로 간편하게 비대면 상담 신청</span>
+      <span>오늘의집으로 간편하게 무료견적 상담 신청</span>
     </div>
-    <a class="sticky-btn" href="https://form.naver.com/response/8p9_zg5xMSoeTvcy3N9gug">상담 신청 ↗</a>
+    <a class="sticky-btn" href="https://ohou.se/experts/v2/pre_consultations/expert_meta_info?expert_user_id=20273&amp;inflow_channel=1">상담 신청 ↗</a>
   </div>
 </div>
 
@@ -1067,7 +1055,7 @@
     </div>
     <div class="sheet-body">
       <div class="info-shot" id="cardShot" role="button" tabindex="0" aria-label="명함 이미지 크게 보기">
-        <img src="./card.jpg" alt="요즘인테리어 권지헌 대표 명함 - 연락처·이메일·사무실 주소·포트폴리오 QR">
+        <img src="./card.jpg?v=2" alt="요즘인테리어 권지헌 대표 명함 - 연락처·이메일·사무실 주소">
         <span class="info-zoom">🔍 눌러서 크게 보기</span>
       </div>
       <div class="act-grid">
@@ -1123,17 +1111,16 @@
   const catButtons = document.querySelectorAll(".cat-btn");
   const feedContainer = document.getElementById("feedContainer");
   const qaPanel = document.getElementById("qaPanel");
-  const consultPanel = document.getElementById("consultPanel");
   const directionsPanel = document.getElementById("directionsPanel");
 
   const CARD_SHOT = {
-    file: "./card.jpg",
+    file: "./card.jpg?v=2",
     kind: "card",
     portrait: true,
     category: "요즘인테리어",
     sub: "명함",
     title: "권지헌 대표 명함",
-    note: "연락처·이메일·사무실 주소와 포트폴리오 QR이 담겨 있습니다."
+    note: "연락처·이메일·사무실 주소가 담겨 있습니다."
   };
   const replayBtn = document.getElementById("videoReplay");
   if (replayBtn) {
@@ -1155,28 +1142,18 @@
   function render() {
     if (currentCat === "qa") {
       feedContainer.classList.add("hidden");
-      consultPanel.classList.add("hidden");
       directionsPanel.classList.add("hidden");
       qaPanel.classList.remove("hidden");
-      return;
-    }
-    if (currentCat === "consult") {
-      feedContainer.classList.add("hidden");
-      qaPanel.classList.add("hidden");
-      directionsPanel.classList.add("hidden");
-      consultPanel.classList.remove("hidden");
       return;
     }
     if (currentCat === "directions") {
       feedContainer.classList.add("hidden");
       qaPanel.classList.add("hidden");
-      consultPanel.classList.add("hidden");
       directionsPanel.classList.remove("hidden");
       return;
     }
 
     qaPanel.classList.add("hidden");
-    consultPanel.classList.add("hidden");
     directionsPanel.classList.add("hidden");
     feedContainer.classList.remove("hidden");
     feedContainer.innerHTML = "";
@@ -1194,15 +1171,15 @@
       const collageCard = document.createElement("div");
       collageCard.className = "mood-collage-card";
       collageCard.innerHTML = `
-        <img class="mood-collage-img" src="./mood-collage.jpg" alt="요즘무드 콜라주">
+        <img class="mood-collage-img" src="./mood-collage.jpg?v=3" alt="요즘무드 콜라주">
       `;
       collageCard.addEventListener("click", () => openLightbox([{
-        file: "./mood-collage.jpg",
+        file: "./mood-collage.jpg?v=3",
         category: "✨ 요즘무드",
         sub: "",
-        title: "요즘무드 6컷",
-        note: "실링팬, 스위치·온도조절기, 조적 파티션 욕실, 우드 히든도어·중문, 단내림 거실, 스텐 후드 주방",
-        postUrl: "https://blog.naver.com/sohee_home"
+        title: "요즘무드",
+        note: "오늘의집 요즘인테리어 시공사례 모음",
+        postUrl: "https://o2o.ohou.se/partner/myhome/22569338?type=portfolios"
       }], 0));
       sec.appendChild(collageCard);
 
