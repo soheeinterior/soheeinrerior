@@ -410,20 +410,45 @@
     .card:focus-within .shot-nav { opacity: 1; }
   }
 
-  /* Mood Collage Hero */
-  .mood-collage-card {
+  /* Mood Pinterest Masonry Hero */
+  .mood-pinterest {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .pin-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    align-items: start;
+  }
+  .pin-col {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .pin-item {
+    border-radius: 16px;
+    overflow: hidden;
     background: var(--card);
     border: 1px solid var(--line);
-    border-radius: 18px;
-    overflow: hidden;
     box-shadow: 0 2px 10px rgba(29, 28, 26, 0.04);
     cursor: pointer;
   }
-  .mood-collage-img {
+  .pin-item img {
     width: 100%;
-    height: auto;
+    height: 100%;
+    object-fit: cover;
     display: block;
+    transition: transform .28s ease;
   }
+  .pin-item:hover img { transform: scale(1.02); }
+  .pin-item.hero-wide { aspect-ratio: 4 / 3; }
+  .pin-item.tall { aspect-ratio: 3 / 4; }
+  .pin-item.extra-tall { aspect-ratio: 2 / 3; }
+  .pin-item.square { aspect-ratio: 1 / 1; }
+  .pin-item.wide { aspect-ratio: 4 / 3; }
+  .pin-item.pano { aspect-ratio: 16 / 10; }
   .mood-collage-bar {
     padding: 12px 16px;
     display: flex;
@@ -1168,20 +1193,44 @@
         </div>
       `;
 
-      const collageCard = document.createElement("div");
-      collageCard.className = "mood-collage-card";
-      collageCard.innerHTML = `
-        <img class="mood-collage-img" src="./mood-collage.jpg?v=3" alt="요즘무드 콜라주">
-      `;
-      collageCard.addEventListener("click", () => openLightbox([{
-        file: "./mood-collage.jpg?v=3",
-        category: "✨ 요즘무드",
-        sub: "",
-        title: "요즘무드",
-        note: "오늘의집 요즘인테리어 시공사례 모음",
-        postUrl: "https://o2o.ohou.se/partner/myhome/22569338?type=portfolios"
-      }], 0));
-      sec.appendChild(collageCard);
+      const moodPhotos = [
+        { file: "./p1.jpg", cls: "hero-wide", category: "✨ 요즘무드", sub: "", title: "요즘무드 1", note: "오늘의집 요즘인테리어 시공사례", postUrl: "https://o2o.ohou.se/partner/myhome/22569338?type=portfolios" },
+        { file: "./p2.jpg", cls: "tall", category: "✨ 요즘무드", sub: "", title: "요즘무드 2", note: "오늘의집 요즘인테리어 시공사례", postUrl: "https://o2o.ohou.se/partner/myhome/22569338?type=portfolios" },
+        { file: "./p3.jpg", cls: "extra-tall", category: "✨ 요즘무드", sub: "", title: "요즘무드 3", note: "오늘의집 요즘인테리어 시공사례", postUrl: "https://o2o.ohou.se/partner/myhome/22569338?type=portfolios" },
+        { file: "./p4.jpg", cls: "square", category: "✨ 요즘무드", sub: "", title: "요즘무드 4", note: "오늘의집 요즘인테리어 시공사례", postUrl: "https://o2o.ohou.se/partner/myhome/22569338?type=portfolios" },
+        { file: "./p5.jpg", cls: "wide", category: "✨ 요즘무드", sub: "", title: "요즘무드 5", note: "오늘의집 요즘인테리어 시공사례", postUrl: "https://o2o.ohou.se/partner/myhome/22569338?type=portfolios" },
+        { file: "./p6.jpg", cls: "pano", category: "✨ 요즘무드", sub: "", title: "요즘무드 6", note: "오늘의집 요즘인테리어 시공사례", postUrl: "https://o2o.ohou.se/partner/myhome/22569338?type=portfolios" }
+      ];
+
+      const pinWrap = document.createElement("div");
+      pinWrap.className = "mood-pinterest";
+
+      const makeItem = (idx) => {
+        const p = moodPhotos[idx];
+        const el = document.createElement("div");
+        el.className = `pin-item ${p.cls}`;
+        el.innerHTML = `<img src="${p.file}" alt="${p.title}" loading="lazy">`;
+        el.addEventListener("click", () => openLightbox(moodPhotos, idx));
+        return el;
+      };
+
+      pinWrap.appendChild(makeItem(0));
+      const grid = document.createElement("div");
+      grid.className = "pin-grid";
+      const colL = document.createElement("div");
+      colL.className = "pin-col";
+      colL.appendChild(makeItem(1));
+      colL.appendChild(makeItem(3));
+      const colR = document.createElement("div");
+      colR.className = "pin-col";
+      colR.appendChild(makeItem(2));
+      colR.appendChild(makeItem(4));
+      grid.appendChild(colL);
+      grid.appendChild(colR);
+      pinWrap.appendChild(grid);
+      pinWrap.appendChild(makeItem(5));
+
+      sec.appendChild(pinWrap);
 
       feedContainer.appendChild(sec);
       return;
