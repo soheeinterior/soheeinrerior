@@ -410,20 +410,45 @@
     .card:focus-within .shot-nav { opacity: 1; }
   }
 
-  /* Mood Collage Hero */
-  .mood-collage-card {
+  /* Mood Pinterest Masonry Hero */
+  .mood-pinterest {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .pin-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    align-items: start;
+  }
+  .pin-col {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .pin-item {
+    border-radius: 0;
+    overflow: hidden;
     background: var(--card);
     border: 1px solid var(--line);
-    border-radius: 18px;
-    overflow: hidden;
     box-shadow: 0 2px 10px rgba(29, 28, 26, 0.04);
     cursor: pointer;
   }
-  .mood-collage-img {
+  .pin-item img {
     width: 100%;
-    height: auto;
+    height: 100%;
+    object-fit: cover;
     display: block;
+    transition: transform .28s ease;
   }
+  .pin-item:hover img { transform: scale(1.02); }
+  .pin-item.hero-wide { aspect-ratio: 4 / 3; }
+  .pin-item.tall { aspect-ratio: 3 / 4; }
+  .pin-item.extra-tall { aspect-ratio: 2 / 3; }
+  .pin-item.square { aspect-ratio: 1 / 1; }
+  .pin-item.wide { aspect-ratio: 4 / 3; }
+  .pin-item.pano { aspect-ratio: 16 / 10; }
   .mood-collage-bar {
     padding: 12px 16px;
     display: flex;
@@ -888,7 +913,7 @@
 <div class="wrap">
   <header class="hero">
     <div class="hero-top">
-      <span class="hero-kicker">YOSM INTERIOR · PORTFOLIO</span>
+      <span class="hero-kicker">YOSM INTERIOR</span>
       <button class="card-top-btn" id="cardTopBtn" type="button">🪪 명함</button>
     </div>
     <div class="hero-main">
@@ -1210,20 +1235,44 @@
         </div>
       `;
 
-      const collageCard = document.createElement("div");
-      collageCard.className = "mood-collage-card";
-      collageCard.innerHTML = `
-        <img class="mood-collage-img" src="assets/mood-collage.jpg" alt="요즘무드 콜라주">
-      `;
-      collageCard.addEventListener("click", () => openLightbox([{
-        file: "assets/mood-collage.jpg",
-        category: "✨ 요즘무드",
-        sub: "",
-        title: "요즘무드 6컷",
-        note: "실링팬, 스위치·온도조절기, 조적 파티션 욕실, 우드 히든도어·중문, 단내림 거실, 스텐 후드 주방",
-        postUrl: "https://blog.naver.com/sohee_home"
-      }], 0));
-      sec.appendChild(collageCard);
+      const moodPhotos = [
+        { file: "assets/mood-1.jpg", cls: "hero-wide", category: "✨ 요즘무드", sub: "", title: "실링팬 · 부클레 소파 거실", note: "", postUrl: "https://blog.naver.com/sohee_home" },
+        { file: "assets/mood-2.jpg", cls: "tall", category: "✨ 요즘무드", sub: "", title: "스위치 · 온도조절기 디테일", note: "", postUrl: "https://blog.naver.com/sohee_home" },
+        { file: "assets/mood-3.jpg", cls: "extra-tall", category: "✨ 요즘무드", sub: "", title: "조적 파티션 욕실", note: "", postUrl: "https://blog.naver.com/sohee_home" },
+        { file: "assets/mood-4.jpg", cls: "square", category: "✨ 요즘무드", sub: "", title: "우드 히든도어 · 중문 · 다이닝", note: "", postUrl: "https://blog.naver.com/sohee_home" },
+        { file: "assets/mood-5.jpg", cls: "wide", category: "✨ 요즘무드", sub: "", title: "스텐 후드 주방", note: "", postUrl: "https://blog.naver.com/sohee_home" },
+        { file: "assets/mood-6.jpg", cls: "pano", category: "✨ 요즘무드", sub: "", title: "단내림 · 모듈 소파 거실", note: "", postUrl: "https://blog.naver.com/sohee_home" }
+      ];
+
+      const pinWrap = document.createElement("div");
+      pinWrap.className = "mood-pinterest";
+
+      const makeItem = (idx) => {
+        const p = moodPhotos[idx];
+        const el = document.createElement("div");
+        el.className = `pin-item ${p.cls}`;
+        el.innerHTML = `<img src="${p.file}" alt="${p.title}" loading="lazy">`;
+        el.addEventListener("click", () => openLightbox(moodPhotos, idx));
+        return el;
+      };
+
+      pinWrap.appendChild(makeItem(0));
+      const grid = document.createElement("div");
+      grid.className = "pin-grid";
+      const colL = document.createElement("div");
+      colL.className = "pin-col";
+      colL.appendChild(makeItem(1));
+      colL.appendChild(makeItem(3));
+      const colR = document.createElement("div");
+      colR.className = "pin-col";
+      colR.appendChild(makeItem(2));
+      colR.appendChild(makeItem(4));
+      grid.appendChild(colL);
+      grid.appendChild(colR);
+      pinWrap.appendChild(grid);
+      pinWrap.appendChild(makeItem(5));
+
+      sec.appendChild(pinWrap);
 
       feedContainer.appendChild(sec);
       return;
