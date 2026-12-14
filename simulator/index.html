@@ -51,7 +51,8 @@
   /* ── stage ── */
   .stage-wrap{padding:9px 9px 0}
   .stage{position:relative;border-radius:12px;overflow:hidden;background:var(--stone-deep);
-         touch-action:none;user-select:none;-webkit-user-select:none}
+         touch-action:pan-y;user-select:none;-webkit-user-select:none}
+  .stage.editing{touch-action:none}
   #view{display:block;width:100%;height:auto;aspect-ratio:1630/1079}
   #overlay{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:none}
   .stage.editing #overlay{display:block;cursor:crosshair}
