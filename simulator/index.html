@@ -607,17 +607,13 @@ function soften(c, factor){
   var o=canvas(c.width,c.height), og=o.getContext('2d');
   og.imageSmoothingEnabled=true;
   og.drawImage(t,0,0,w,h,0,0,c.width,c.height);
-  og.drawImage(c,0,0);
-  og.globalAlpha=0.45;
-  og.drawImage(t,0,0,w,h,0,0,c.width,c.height);
-  og.globalAlpha=1;
   return o;
 }
 
 var TEXBUILD = { oak:texWoodOak, tile:texFloorTile, porcelain:texPorcelain,
                  diamang:texWallDiamang, lxbest:texWallLx, luca:texWallLuca, wood:texWallWoodFilm };
 function getTex(key){
-  if(!C.tex[key]) C.tex[key]=soften(TEXBUILD[key](), 0.60);
+  if(!C.tex[key]) C.tex[key]=soften(TEXBUILD[key](), 0.72);
   return C.tex[key];
 }
 
