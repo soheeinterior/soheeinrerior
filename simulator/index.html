@@ -851,10 +851,10 @@ function grade(g){
     g.save();
     g.globalCompositeOperation='multiply';
     var ng=g.createLinearGradient(W*0.2,0, W*0.8,H);
-    ng.addColorStop(0,'rgb(104,110,138)');
-    ng.addColorStop(0.5,'rgb(84,90,116)');
-    ng.addColorStop(1,'rgb(66,70,94)');
-    g.globalAlpha=0.72; g.fillStyle=ng; g.fillRect(0,0,W,H);
+    ng.addColorStop(0,'rgb(120,124,148)');
+    ng.addColorStop(0.5,'rgb(98,102,126)');
+    ng.addColorStop(1,'rgb(80,84,106)');
+    g.globalAlpha=0.68; g.fillStyle=ng; g.fillRect(0,0,W,H);
     g.globalAlpha=1;
     /* 가장자리 어둡게 */
     var vg2=g.createRadialGradient(W*0.45,H*0.42,H*0.22, W*0.45,H*0.45,H*1.05);
@@ -901,7 +901,7 @@ function drawLights(g){
     /* 벽면/천장 워시 */
     var dx=b[0]-a[0], dy=b[1]-a[1], len=Math.hypot(dx,dy)||1;
     var nx=-dy/len, ny=dx/len;
-    var wash=Math.max(40, H*0.11);
+    var wash=Math.max(40, H*(S.time==='night'?0.17:0.11));
     g.shadowBlur=0;
     var wg=g.createLinearGradient(a[0],a[1], a[0]+nx*wash, a[1]+ny*wash);
     wg.addColorStop(0,'rgba(255,198,132,'+(0.17*segInt).toFixed(3)+')');
