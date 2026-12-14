@@ -680,6 +680,12 @@ function buildMasks(){
   mwctx.fillStyle='#fff'; maskPath(mwctx,R.wallPoly); mwctx.fill();
   mwctx.globalCompositeOperation='destination-out';
   maskPath(mwctx,R.wallHole); mwctx.fill();
+  /* 오른쪽 모서리로 부드럽게 사라지기 (경계선 제거) */
+  var gx0=1330/IMGREF.w*MASKW, gx1=1364/IMGREF.w*MASKW;
+  var eg=mwctx.createLinearGradient(gx0,0,gx1,0);
+  eg.addColorStop(0,'rgba(0,0,0,0)');
+  eg.addColorStop(1,'rgba(0,0,0,1)');
+  mwctx.fillStyle=eg; mwctx.fillRect(gx0,0,gx1-gx0,MASKH);
   mwctx.globalCompositeOperation='source-over';
   C.tintF=null; C.tintW=null; MASKV.f++; MASKV.w++;
 }
