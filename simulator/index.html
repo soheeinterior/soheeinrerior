@@ -506,7 +506,7 @@ function texPorcelain(){
 
 function texWallDiamang(){
   var c=canvas(1024,1024), g=c.getContext('2d'), r=rng(20251203);
-  g.fillStyle='#f2eee4'; g.fillRect(0,0,1024,1024);
+  g.fillStyle='#f4efe3'; g.fillRect(0,0,1024,1024);
   /* 큰 얼룩(회벽 느낌) */
   for(var i=0;i<110;i++){
     var x=r()*1024, y=r()*1024, rad=45+r()*150;
@@ -517,16 +517,12 @@ function texWallDiamang(){
     g.fillStyle=gr; g.beginPath(); g.arc(x,y,rad,0,Math.PI*2); g.fill();
   }
   /* 미세 엠보 (점조직) */
-  for(var s2=0;s2<22000;s2++){
-    g.fillStyle='rgba('+(r()<0.5?'176,168,154':'255,255,252')+','+(0.015+r()*0.035).toFixed(3)+')';
+  for(var s2=0;s2<9000;s2++){
+    g.fillStyle='rgba('+(r()<0.5?'176,168,154':'255,255,252')+','+(0.02+r()*0.04).toFixed(3)+')';
     var sx=r()*1024, sy=r()*1024;
-    g.fillRect(sx,sy,0.9+r()*1.1,0.9+r()*1.1);
+    g.beginPath(); g.arc(sx,sy,0.8+r()*1.6,0,Math.PI*2); g.fill();
   }
-  /* 아주 옅은 세로 결 */
-  for(var x2=0;x2<1024;x2+=9){
-    g.fillStyle='rgba(255,255,255,'+(0.012+r()*0.012).toFixed(3)+')';
-    g.fillRect(x2,0,1,1024);
-  }
+
   return c;
 }
 
