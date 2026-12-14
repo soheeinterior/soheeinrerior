@@ -612,8 +612,9 @@ function soften(c, factor){
 
 var TEXBUILD = { oak:texWoodOak, tile:texFloorTile, porcelain:texPorcelain,
                  diamang:texWallDiamang, lxbest:texWallLx, luca:texWallLuca, wood:texWallWoodFilm };
+var TEXBLUR={oak:0.72, tile:0.6, porcelain:0.6, diamang:0.42, lxbest:0.42, luca:0.42, wood:0.6};
 function getTex(key){
-  if(!C.tex[key]) C.tex[key]=soften(TEXBUILD[key](), 0.72);
+  if(!C.tex[key]) C.tex[key]=soften(TEXBUILD[key](), TEXBLUR[key]||0.6);
   return C.tex[key];
 }
 
@@ -764,9 +765,6 @@ function paintRegion(g, kind){
 
   g.save();
   g.globalCompositeOperation='multiply';
-  g.drawImage(lay,0,0);
-  g.globalCompositeOperation='soft-light';
-  g.globalAlpha=0.30;
   g.drawImage(lay,0,0);
   g.restore();
   g.globalAlpha=1;
