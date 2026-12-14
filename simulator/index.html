@@ -397,46 +397,48 @@ function warpTexture(ctx, tex, quad, W, H){
 /* ───────────────────────── 텍스처 생성 ───────────────────────── */
 function texWoodOak(){
   var c=canvas(1024,1024), g=c.getContext('2d'), r=rng(1129);
-  g.fillStyle='#c5a880'; g.fillRect(0,0,1024,1024);
-  var cols=21, pw=1024/cols;
+  g.fillStyle='#c7ac86'; g.fillRect(0,0,1024,1024);
+  var cols=18, pw=1024/cols;
   for(var i=0;i<cols;i++){
     var x=i*pw, y=-r()*320;
     while(y<1024){
-      var len=210+r()*260;
-      var t=0.9+r()*0.2;
-      var R0=Math.round(199*t), G0=Math.round(172*t), B0=Math.round(134*t);
+      var len=250+r()*300;
+      var t=0.955+r()*0.09;
+      var R0=Math.round(201*t), G0=Math.round(174*t), B0=Math.round(138*t);
       g.fillStyle='rgb('+R0+','+G0+','+B0+')';
-      g.fillRect(x+0.8, y+0.8, pw-1.6, len-1.6);
+      g.fillRect(x+0.7, y+0.7, pw-1.4, len-1.4);
       /* 결 */
-      for(var k=0;k<7;k++){
+      for(var k=0;k<11;k++){
         var gx=x+2+r()*(pw-4);
         g.beginPath(); g.moveTo(gx, y+2);
         var yy=y+2, xx=gx;
         while(yy<y+len-2){
-          var segy=40+r()*70; var nx=xx+(r()-0.5)*4.5;
-          g.quadraticCurveTo(xx, yy+segy*0.5, nx+(r()-0.5)*2, yy+segy);
-          xx=nx+(r()-0.5)*2; yy+=segy;
+          var segy=45+r()*85; var nx=xx+(r()-0.5)*3.2;
+          g.quadraticCurveTo(xx+(r()-0.5)*2, yy+segy*0.5, nx, yy+segy);
+          xx=nx; yy+=segy;
         }
-        g.strokeStyle='rgba(92,60,32,'+(0.05+r()*0.11).toFixed(3)+')';
-        g.lineWidth=0.6+r()*1.3; g.stroke();
+        g.strokeStyle='rgba(124,96,62,'+(0.035+r()*0.055).toFixed(3)+')';
+        g.lineWidth=0.5+r()*0.9; g.stroke();
       }
       /* 옹이 */
-      if(r()<0.3){
-        var kx=x+4+r()*(pw-8), ky=y+20+r()*(len-40);
-        for(var n=0;n<4;n++){
-          g.beginPath(); g.ellipse(kx,ky,1.5+n*2.2,(1.2+n*3.4),0,0,Math.PI*2);
-          g.strokeStyle='rgba(96,62,34,'+(0.16-n*0.03).toFixed(3)+')'; g.lineWidth=1; g.stroke();
+      if(r()<0.22){
+        var kx=x+4+r()*(pw-8), ky=y+30+r()*(len-60);
+        for(var n=0;n<3;n++){
+          g.beginPath(); g.ellipse(kx,ky,1.4+n*1.9,(1+n*2.8),0,0,Math.PI*2);
+          g.strokeStyle='rgba(122,94,60,'+(0.10-n*0.025).toFixed(3)+')'; g.lineWidth=0.9; g.stroke();
         }
       }
       /* 판재 이음 */
-      g.fillStyle='rgba(88,58,32,0.30)';
-      g.fillRect(x+1, y+len-1.2, pw-2, 1.4);
+      g.fillStyle='rgba(120,92,58,0.16)';
+      g.fillRect(x+1, y+len-1, pw-2, 1.1);
+      g.fillStyle='rgba(255,246,228,0.10)';
+      g.fillRect(x+1, y+len+0.1, pw-2, 0.8);
       y+=len;
     }
-    g.fillStyle='rgba(84,55,30,0.34)';
-    g.fillRect(x-0.7,0,1.4,1024);
-    g.fillStyle='rgba(255,236,205,0.16)';
-    g.fillRect(x+0.7,0,1,1024);
+    g.fillStyle='rgba(120,92,58,0.20)';
+    g.fillRect(x-0.6,0,1.2,1024);
+    g.fillStyle='rgba(255,246,228,0.12)';
+    g.fillRect(x+0.6,0,0.8,1024);
   }
   return c;
 }
@@ -504,29 +506,26 @@ function texPorcelain(){
 
 function texWallDiamang(){
   var c=canvas(1024,1024), g=c.getContext('2d'), r=rng(20251203);
-  g.fillStyle='#f5f2ec'; g.fillRect(0,0,1024,1024);
+  g.fillStyle='#f4f1ea'; g.fillRect(0,0,1024,1024);
   /* 큰 얼룩(회벽 느낌) */
-  for(var i=0;i<90;i++){
-    var x=r()*1024, y=r()*1024, rad=40+r()*140;
+  for(var i=0;i<110;i++){
+    var x=r()*1024, y=r()*1024, rad=45+r()*150;
     var gr=g.createRadialGradient(x,y,0,x,y,rad);
-    var tone = r()<0.5 ? '214,208,196' : '255,255,250';
-    gr.addColorStop(0,'rgba('+tone+','+(0.05+r()*0.07).toFixed(3)+')');
+    var tone = r()<0.5 ? '214,208,196' : '255,255,252';
+    gr.addColorStop(0,'rgba('+tone+','+(0.04+r()*0.05).toFixed(3)+')');
     gr.addColorStop(1,'rgba('+tone+',0)');
     g.fillStyle=gr; g.beginPath(); g.arc(x,y,rad,0,Math.PI*2); g.fill();
   }
-  /* 패브릭 위사·경사 */
-  for(var y2=0;y2<1024;y2+=5){
-    g.fillStyle='rgba(186,178,164,'+(0.012+r()*0.012).toFixed(3)+')';
-    g.fillRect(0,y2+(r()<0.5?0:1),1024,1);
+  /* 미세 엠보 (점조직) */
+  for(var s2=0;s2<22000;s2++){
+    g.fillStyle='rgba('+(r()<0.5?'176,168,154':'255,255,252')+','+(0.015+r()*0.035).toFixed(3)+')';
+    var sx=r()*1024, sy=r()*1024;
+    g.fillRect(sx,sy,0.9+r()*1.1,0.9+r()*1.1);
   }
-  for(var x2=0;x2<1024;x2+=6){
-    g.fillStyle='rgba(255,255,255,'+(0.03+r()*0.025).toFixed(3)+')';
+  /* 아주 옅은 세로 결 */
+  for(var x2=0;x2<1024;x2+=9){
+    g.fillStyle='rgba(255,255,255,'+(0.012+r()*0.012).toFixed(3)+')';
     g.fillRect(x2,0,1,1024);
-  }
-  /* 미세 엠보 */
-  for(var s=0;s<9000;s++){
-    g.fillStyle='rgba('+(r()<0.5?'168,160,146':'255,255,252')+','+(0.02+r()*0.05).toFixed(3)+')';
-    g.fillRect(r()*1024, r()*1024, 1.2, 1.2);
   }
   return c;
 }
