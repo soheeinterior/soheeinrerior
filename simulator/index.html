@@ -383,12 +383,13 @@ function warpTexture(ctx, tex, quad, W, H){
   for(var i=0;i<N;i++){
     var v0=i/N, v1=(i+1)/N;
     var A=map(0,v0), B=map(1,v0), Cc=map(1,v1), Dd=map(0,v1);
-    var sy=v0*th, sh=(v1-v0)*th+1.5;
+    var sy=v0*th, sh=(v1-v0)*th;
     var ax=(B[0]-A[0])/tw, ay=(B[1]-A[1])/tw;
     var bx=(Dd[0]-A[0])/sh, by=(Dd[1]-A[1])/sh;
     ctx.save();
     ctx.setTransform(ax,ay,bx,by,A[0],A[1]);
-    ctx.drawImage(tex, 0, Math.max(0,sy-0.8), tw, sh, 0, 0, tw, sh);
+    ctx.imageSmoothingEnabled=true;
+    ctx.drawImage(tex, 0, sy, tw, sh, -0.5, -0.5, tw+1, sh+1.2);
     ctx.restore();
   }
   ctx.restore();
