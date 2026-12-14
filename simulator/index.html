@@ -375,24 +375,72 @@ function quadPath(ctx,q){
   for(var i=1;i<4;i++) ctx.lineTo(q[i][0],q[i][1]);
   ctx.closePath();
 }
-function warpTexture(ctx, tex, quad, W, H){
-  var map = homography(quad);
-  var N = 170, tw = tex.width, th = tex.height;
-  ctx.save();
-  quadPath(ctx, quad); ctx.clip();
-  for(var i=0;i<N;i++){
-    var v0=i/N, v1=(i+1)/N;
-    var A=map(0,v0), B=map(1,v0), Cc=map(1,v1), Dd=map(0,v1);
-    var sy=v0*th, sh=(v1-v0)*th;
-    var ax=(B[0]-A[0])/tw, ay=(B[1]-A[1])/tw;
-    var bx=(Dd[0]-A[0])/sh, by=(Dd[1]-A[1])/sh;
-    ctx.save();
-    ctx.setTransform(ax,ay,bx,by,A[0],A[1]);
-    ctx.imageSmoothingEnabled=true;
-    ctx.drawImage(tex, 0, sy, tw, sh, -0.5, -0.5, tw+1, sh+1.2);
-    ctx.restore();
+function homographyMatrix(q){
+  var p0=q[0],p1=q[1],p2=q[2],p3=q[3];
+  var dx1=p1[0]-p2[0], dx2=p3[0]-p2[0], dx3=p0[0]-p1[0]+p2[0]-p3[0];
+  var dy1=p1[1]-p2[1], dy2=p3[1]-p2[1], dy3=p0[1]-p1[1]+p2[1]-p3[1];
+  var a,b,c,d,e,f,g,h;
+  if(Math.abs(dx3)<1e-9 && Math.abs(dy3)<1e-9){
+    a=p1[0]-p0[0]; b=p3[0]-p0[0]; c=p0[0];
+    d=p1[1]-p0[1]; e=p3[1]-p0[1]; f=p0[1]; g=0; h=0;
+  }else{
+    var den=dx1*dy2-dx2*dy1;
+    g=(dx3*dy2-dx2*dy3)/den; h=(dx1*dy3-dx3*dy1)/den;
+    a=p1[0]-p0[0]+g*p1[0]; b=p3[0]-p0[0]+h*p3[0]; c=p0[0];
+    d=p1[1]-p0[1]+g*p1[1]; e=p3[1]-p0[1]+h*p3[1]; f=p0[1];
   }
-  ctx.restore();
+  return [a,b,c,d,e,f,g,h,1];
+}
+function inv3(m){
+  var a=m[0],b=m[1],c=m[2],d=m[3],e=m[4],f=m[5],g=m[6],h=m[7],i=m[8];
+  var A=e*i-f*h, B=c*h-b*i, Cc=b*f-c*e;
+  var Dd=f*g-d*i, E=a*i-c*g, F=c*d-a*f;
+  var G=d*h-e*g, H=b*g-a*h, I=a*e-b*d;
+  var det=a*A+b*Dd+c*G;
+  if(Math.abs(det)<1e-12) return [1,0,0,0,1,0,0,0,1];
+  var k=1/det;
+  return [A*k,B*k,Cc*k,Dd*k,E*k,F*k,G*k,H*k,I*k];
+}
+
+/* quad 위에 텍스처를 원근(호모그래피)으로 직접 샘플링 — 밴딩 없음 */
+function warpTexture(ctx, tex, quad, W, H){
+  var tw=tex.width, th=tex.height;
+  var tctx=tex.getContext('2d');
+  var tdata=tctx.getImageData(0,0,tw,th).data;
+  var inv=inv3(homographyMatrix(quad));
+  var xs=[quad[0][0],quad[1][0],quad[2][0],quad[3][0]];
+  var ys=[quad[0][1],quad[1][1],quad[2][1],quad[3][1]];
+  var bx0=Math.max(0, Math.floor(Math.min.apply(null,xs)));
+  var bx1=Math.min(W-1, Math.ceil(Math.max.apply(null,xs)));
+  var by0=Math.max(0, Math.floor(Math.min.apply(null,ys)));
+  var by1=Math.min(H-1, Math.ceil(Math.max.apply(null,ys)));
+  var bw=bx1-bx0+1, bh=by1-by0+1;
+  if(bw<=0||bh<=0) return;
+  var img=ctx.createImageData(bw,bh), od=img.data;
+  for(var y=0;y<bh;y++){
+    var Y=by0+y+0.5;
+    for(var x=0;x<bw;x++){
+      var X=bx0+x+0.5;
+      var w=inv[6]*X+inv[7]*Y+inv[8];
+      var u=(inv[0]*X+inv[1]*Y+inv[2])/w;
+      var v=(inv[3]*X+inv[4]*Y+inv[5])/w;
+      if(u<0||u>1||v<0||v>1) continue;
+      var fx=u*tw-0.5, fy=v*th-0.5;
+      var ix=Math.floor(fx), iy=Math.floor(fy);
+      var tx=fx-ix, ty=fy-iy;
+      var x0=ix<0?0:(ix>=tw?tw-1:ix), x1=ix+1<0?0:(ix+1>=tw?tw-1:ix+1);
+      var y0=iy<0?0:(iy>=th?th-1:iy), y1=iy+1<0?0:(iy+1>=th?th-1:iy+1);
+      var i00=(y0*tw+x0)*4, i10=(y0*tw+x1)*4, i01=(y1*tw+x0)*4, i11=(y1*tw+x1)*4;
+      var o=(y*bw+x)*4;
+      for(var ch=0;ch<3;ch++){
+        var top=tdata[i00+ch]+(tdata[i10+ch]-tdata[i00+ch])*tx;
+        var bot=tdata[i01+ch]+(tdata[i11+ch]-tdata[i01+ch])*tx;
+        od[o+ch]=top+(bot-top)*ty;
+      }
+      od[o+3]=255;
+    }
+  }
+  ctx.putImageData(img, bx0, by0);
 }
 
 /* ───────────────────────── 텍스처 생성 ───────────────────────── */
