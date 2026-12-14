@@ -130,6 +130,12 @@
   .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
   .btn.ghost{flex:none;padding:12px 13px;background:var(--stone)}
   .status{font-size:10.5px;color:var(--muted);text-align:center;min-height:14px;line-height:1.4}
+  .urlbox{
+    font-size:11px;line-height:1.5;color:var(--ink-soft);word-break:break-all;
+    padding:10px 11px;border:1px dashed var(--line-strong);border-radius:10px;
+    background:var(--stone);
+    -webkit-user-select:text;user-select:text;cursor:text;
+  }
   .status.good{color:var(--blog-dark);font-weight:700}
 
   /* ── contact bar (page variant) ── */
@@ -266,10 +272,10 @@
     </section>
 
     <section class="card" id="linkCard" style="display:none">
-      <div class="glabel" style="margin-bottom:8px"><span>고객 송부</span><span class="val">GitHub Pages</span></div>
-      <div class="saverow">
-        <button class="btn" id="btnCopy" style="flex:1">🔗 고객송부용 링크 복사</button>
-        <a class="btn ghost" href="https://soheeinterior.github.io/soheeinrerior/simulator/" target="_blank" rel="noopener" style="text-decoration:none">열기 ↗</a>
+      <div class="glabel" style="margin-bottom:8px"><span>고객 송부용 링크</span><span class="val">GitHub Pages</span></div>
+      <div class="urlbox" id="urlText">https://soheeinterior.github.io/soheeinrerior/simulator/</div>
+      <div class="saverow" style="margin-top:8px">
+        <button class="btn" id="btnCopy" style="flex:1">🔗 링크 복사</button>
       </div>
     </section>
   </div>
@@ -1371,16 +1377,17 @@ if(VARIANT==='mini'){
   var lc=$('#linkCard'); if(lc) lc.style.display='';
   var cb=$('#btnCopy');
   if(cb) cb.addEventListener('click', function(){
-    var url=CANONICAL;
-    function ok(){ status('고객송부용 링크를 복사했습니다', true); }
-    if(navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(url).then(ok, fallback);
-    }else fallback();
-    function fallback(){
-      var t=document.createElement('textarea'); t.value=url; document.body.appendChild(t);
-      t.select(); try{ document.execCommand('copy'); ok(); }catch(e){ status(url); }
-      document.body.removeChild(t);
+    var url=CANONICAL, box=$('#urlText');
+    function selectText(){
+      try{
+        var rng=document.createRange(); rng.selectNodeContents(box);
+        var sel=window.getSelection(); sel.removeAllRanges(); sel.addRange(rng);
+      }catch(e){}
+      status('링크를 길게 눌러 복사하세요', true);
     }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){ status('고객송부용 링크를 복사했습니다', true); }, selectText);
+    }else selectText();
   });
 }
 if(VARIANT==='page'){
