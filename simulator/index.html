@@ -1111,7 +1111,10 @@ overlay.addEventListener('pointermove', function(e){
   e.preventDefault();
 });
 overlay.addEventListener('pointerup', function(){
-  if(paint && paint.type==='brush'){ saveMasks(); }
+  if(paint && paint.type==='brush'){
+    if(renderTimer){ clearTimeout(renderTimer); renderTimer=null; }
+    renderSim(); drawView(); saveMasks();
+  }
   paint=null;
 });
 overlay.addEventListener('pointercancel', function(){ paint=null; });
@@ -1131,7 +1134,14 @@ function brushAt(m){
   ctx.beginPath(); ctx.arc(m.x,m.y, r, 0, Math.PI*2); ctx.fill();
   ctx.restore();
   if(S.em==='floor'){ C.tintF=null; MASKV.f++; } else { C.tintW=null; MASKV.w++; }
-  renderSim(); drawView();
+  drawOverlay();
+  scheduleRender();
+}
+
+var renderTimer=null;
+function scheduleRender(){
+  if(renderTimer) return;
+  renderTimer=setTimeout(function(){ renderTimer=null; renderSim(); drawView(); }, 170);
 }
 
 /* ───────────────────────── 저장 ───────────────────────── */
