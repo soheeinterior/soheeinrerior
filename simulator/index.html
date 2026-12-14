@@ -506,7 +506,7 @@ function texPorcelain(){
 
 function texWallDiamang(){
   var c=canvas(1024,1024), g=c.getContext('2d'), r=rng(20251203);
-  g.fillStyle='#f4f1ea'; g.fillRect(0,0,1024,1024);
+  g.fillStyle='#f2eee4'; g.fillRect(0,0,1024,1024);
   /* 큰 얼룩(회벽 느낌) */
   for(var i=0;i<110;i++){
     var x=r()*1024, y=r()*1024, rad=45+r()*150;
@@ -599,10 +599,25 @@ function texWallWoodFilm(){
   return c;
 }
 
+function soften(c, factor){
+  var w=Math.max(8,Math.round(c.width*(factor||0.62))), h=Math.max(8,Math.round(c.height*(factor||0.62)));
+  var t=canvas(w,h), tg=t.getContext('2d');
+  tg.imageSmoothingEnabled=true;
+  tg.drawImage(c,0,0,w,h);
+  var o=canvas(c.width,c.height), og=o.getContext('2d');
+  og.imageSmoothingEnabled=true;
+  og.drawImage(t,0,0,w,h,0,0,c.width,c.height);
+  og.drawImage(c,0,0);
+  og.globalAlpha=0.45;
+  og.drawImage(t,0,0,w,h,0,0,c.width,c.height);
+  og.globalAlpha=1;
+  return o;
+}
+
 var TEXBUILD = { oak:texWoodOak, tile:texFloorTile, porcelain:texPorcelain,
                  diamang:texWallDiamang, lxbest:texWallLx, luca:texWallLuca, wood:texWallWoodFilm };
 function getTex(key){
-  if(!C.tex[key]) C.tex[key]=TEXBUILD[key]();
+  if(!C.tex[key]) C.tex[key]=soften(TEXBUILD[key](), 0.60);
   return C.tex[key];
 }
 
@@ -701,7 +716,7 @@ function buildShade(){
     return c;
   }
   SHADE.floor=makeLayer(meanF, 0.93);
-  SHADE.wall=makeLayer(meanW, 0.86);
+  SHADE.wall=makeLayer(meanW, 0.82);
   SHADE.w=sw; SHADE.h=sh;
 }
 
