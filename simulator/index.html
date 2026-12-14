@@ -405,8 +405,8 @@ function inv3(m){
 /* quad 위에 텍스처를 원근(호모그래피)으로 직접 샘플링 — 밴딩 없음 */
 function warpTexture(ctx, tex, quad, W, H){
   var tw=tex.width, th=tex.height;
-  var tctx=tex.getContext('2d');
-  var tdata=tctx.getImageData(0,0,tw,th).data;
+  if(!tex.__data){ tex.__data=tex.getContext('2d').getImageData(0,0,tw,th).data; }
+  var tdata=tex.__data;
   var inv=inv3(homographyMatrix(quad));
   var xs=[quad[0][0],quad[1][0],quad[2][0],quad[3][0]];
   var ys=[quad[0][1],quad[1][1],quad[2][1],quad[3][1]];
